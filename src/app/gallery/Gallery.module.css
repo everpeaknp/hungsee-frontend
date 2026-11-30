@@ -1,0 +1,317 @@
+.gallery {
+  --gallery-deep: #0b1120;
+  --gallery-yellow: #facc15;
+  --gallery-blue: #93c5fd;
+  --gallery-copy: #cbd5e1;
+  --gallery-line: rgb(255 255 255 / 18%);
+  background: var(--gallery-deep);
+  color: #fff;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 60;
+  top: .75rem;
+  left: .75rem;
+  padding: .65rem 1rem;
+  background: #facc15;
+  color: var(--color-foreground);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .25em;
+  color: var(--gallery-yellow);
+  text-transform: uppercase;
+}
+
+.heading {
+  margin-bottom: 1.5rem;
+  font: 700 clamp(2.5rem, 5vw, 4rem) / 1.1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.headerCopy {
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: var(--gallery-copy);
+}
+
+.collection {
+  width: min(100%, 1440px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4.3vw, 3.875rem) clamp(3rem, 6vw, 6rem);
+}
+
+.gallery button:focus-visible {
+  outline: 2px solid var(--gallery-yellow);
+  outline-offset: 3px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+  margin-bottom: clamp(1.25rem, 3.8vw, 2.75rem);
+}
+
+.filters button {
+  min-height: 2.75rem;
+  padding: .4rem clamp(.55rem, 1.8vw, 1.45rem);
+  border: 1px solid var(--gallery-line);
+  color: var(--gallery-copy);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.filters button[aria-pressed='false']:hover {
+  border-color: var(--gallery-blue);
+  color: #fff;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--gallery-yellow);
+  background: var(--gallery-yellow);
+  color: var(--color-foreground);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.625rem, 1.25vw, 1.125rem);
+}
+
+.tile {
+  min-width: 0;
+}
+
+.photoButton {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: clip;
+  background: var(--color-foreground);
+  cursor: zoom-in;
+}
+
+.photoButton picture,
+.photoButton img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photoButton img {
+  object-fit: cover;
+  transition: transform .45s cubic-bezier(.2, .65, .3, 1);
+}
+
+.previewIcon {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: rgb(11 17 32 / 83%);
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.photoButton:focus-visible .previewIcon {
+  opacity: 1;
+}
+
+.photoNote {
+  margin-top: clamp(1rem, 2.25vw, 1.75rem);
+  color: var(--gallery-copy);
+  font-size: .8125rem;
+}
+
+:global(html):has(.gallery) {
+  scrollbar-gutter: stable;
+}
+
+:global(html):has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: var(--gallery-deep);
+  color: #fff;
+}
+
+.lightbox::backdrop {
+  background: var(--gallery-deep);
+}
+
+.lightboxLayout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .85rem;
+  height: 100%;
+  padding: clamp(.75rem, 2.5vw, 2rem);
+}
+
+.lightboxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.counter {
+  color: var(--gallery-copy);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightboxBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'previous image next';
+  align-items: center;
+  gap: clamp(.65rem, 2.2vw, 2rem);
+  min-height: 0;
+}
+
+.lightboxImage {
+  grid-area: image;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lightboxImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightboxButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--gallery-line);
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.lightboxButton:not(:disabled):hover {
+  background: var(--gallery-yellow);
+  color: var(--color-foreground);
+}
+
+.lightboxButton:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.previous {
+  grid-area: previous;
+}
+
+.next {
+  grid-area: next;
+}
+
+@keyframes tile-reveal {
+  from { opacity: .45; transform: translateY(.45rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes preview-reveal {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile[data-revealed] {
+    animation: tile-reveal .38s var(--tile-delay) ease-out both;
+  }
+
+  .lightbox[open],
+  .lightboxImage img {
+    animation: preview-reveal .22s ease-out;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .photoButton {
+    aspect-ratio: 1;
+  }
+
+  .filters button {
+    padding-inline: .42rem;
+    letter-spacing: .04em;
+  }
+
+  .lightboxBody {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: 'image image' 'previous next';
+  }
+
+  .previous {
+    justify-self: end;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photoButton:hover .previewIcon {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photoButton:hover img {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery :is(.photoButton img, .previewIcon, .filters button, .lightboxButton) {
+    transition: none;
+  }
+}

@@ -1,8 +1,10 @@
 "use client"
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import Footer from '@/components/Footer'
 
-const NAV_LINKS = ['Home', 'Arena', 'Classes', 'Trainers', 'Memberships', 'Contact']
+const NAV_LINKS = ['Home', 'Arena', 'Classes', 'Gallery', 'Trainers', 'Memberships', 'Contact']
+const NAV_PATHS: Record<string, string> = { Arena: '/arena', Gallery: '/gallery' }
 
 const SLIDES = [
   {
@@ -266,10 +268,10 @@ export default function Home() {
           {/* Left Links */}
           <div className="hidden lg:flex items-center flex-1">
             <ul className="flex items-center gap-10">
-              {NAV_LINKS.slice(0, 3).map(l => (
+              {NAV_LINKS.slice(0, 4).map(l => (
                 <li key={l}>
-                  <a
-                    href="#"
+                  <Link
+                    href={NAV_PATHS[l] ?? '#'}
                     style={{ 
                       fontFamily: "'Inter', sans-serif", 
                       fontSize: '0.75rem', 
@@ -283,7 +285,7 @@ export default function Home() {
                     onMouseLeave={e => (e.currentTarget.style.color = '#cbd5e1')}
                   >
                     {l}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -298,7 +300,7 @@ export default function Home() {
           {/* Right Links + CTA */}
           <div className="hidden lg:flex items-center justify-end flex-1 gap-10">
             <ul className="flex items-center gap-10">
-              {NAV_LINKS.slice(3).map(l => (
+              {NAV_LINKS.slice(4).map(l => (
                 <li key={l}>
                   <a
                     href="#"
@@ -354,9 +356,9 @@ export default function Home() {
         </div>
 
         {menuOpen && (
-          <div className="lg:hidden absolute top-0 left-0 w-full bg-[#0f172a] pt-24 pb-12 px-8 flex flex-col gap-6 border-b border-white/10">
+          <div className="lg:hidden absolute top-0 left-0 w-full max-h-dvh overflow-y-auto bg-[#0f172a] pt-24 pb-12 px-8 flex flex-col gap-6 border-b border-white/10">
               {NAV_LINKS.map(l => (
-                <a key={l} href="#" onClick={() => setMenuOpen(false)} style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.5rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#ffffff' }}>{l}</a>
+                <Link key={l} href={NAV_PATHS[l] ?? '#'} onClick={() => setMenuOpen(false)} style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.5rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#ffffff' }}>{l}</Link>
               ))}
               <Link href="/register" onClick={() => setMenuOpen(false)} style={{ fontFamily: "'Inter', sans-serif", fontSize: '1rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#0f172a', background: '#facc15', padding: '1rem', textAlign: 'center', marginTop: '1rem', textDecoration: 'none' }} className="rounded shadow-md shadow-yellow-500/20 font-bold">Join Now</Link>
             </div>
@@ -876,69 +878,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer className="text-white pt-16 pb-12 px-8 bg-[#0b1120]">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div>
-            <div className="mb-6">
-              <span style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, letterSpacing: '0.05em', color: '#ffffff', display: 'block', lineHeight: 1 }}>MONSTER</span>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.7rem', letterSpacing: '0.25em', color: '#facc15', textTransform: 'uppercase', fontWeight: 700 }}>Gym</span>
-            </div>
-            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.95rem', lineHeight: 1.8, color: '#64748b', maxWidth: '280px' }}>Empowering your fitness journey with aesthetic environments and standard equipments.</p>
-          </div>
-
-          <div>
-            <h4 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#ffffff', marginBottom: '2rem' }}>Explore</h4>
-            <ul className="space-y-3">
-              {['About Us', 'Classes & Programs', 'Trainers', 'Booking', 'Contact'].map(l => (
-                <li key={l}>
-                  <a href="#" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#64748b', textDecoration: 'none', transition: 'color 0.2s' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={e => (e.currentTarget.style.color = '#64748b')}
-                  >{l}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#ffffff', marginBottom: '2rem' }}>Legal</h4>
-            <ul className="space-y-3">
-              {['Privacy Policy', 'Terms of Service', 'Refund Policy'].map(l => (
-                <li key={l}>
-                  <a href="#" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#64748b', textDecoration: 'none', transition: 'color 0.2s' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={e => (e.currentTarget.style.color = '#64748b')}
-                  >{l}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#ffffff', marginBottom: '2rem' }}>Newsletter</h4>
-            <form onSubmit={e => e.preventDefault()} className="flex flex-col gap-3">
-              <input
-                type="email"
-                placeholder="Your email address"
-                style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '1rem', fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#ffffff', outline: 'none' }}
-              />
-              <button
-                type="submit"
-                style={{ background: '#ffffff', border: 'none', padding: '1rem', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0f172a', transition: 'background 0.2s' }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#93c5fd')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#ffffff')}
-              >
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-white/5 pt-8 max-w-[1400px] mx-auto">
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', letterSpacing: '0.15em', color: '#475569', textTransform: 'uppercase' }}>© 2026 Monster Gym. All Rights Reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
