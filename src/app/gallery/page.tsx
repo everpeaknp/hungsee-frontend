@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import PageHeader from '@/components/PageHeader'
-import GalleryCollection from './GalleryCollection'
-import styles from './Gallery.module.css'
+import Navbar from '@/components/shared/Navbar'
+import Footer from '@/components/shared/Footer'
+import PageHeader from '@/components/shared/PageHeader'
+import GalleryCollection from '@/components/gallery/GalleryCollection'
+import styles from '@/components/gallery/Gallery.module.css'
 
 export const metadata: Metadata = {
   title: 'Gallery | Monster Gym',

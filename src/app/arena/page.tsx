@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import ArenaSections from './ArenaSections'
+import Navbar from '@/components/shared/Navbar'
+import Footer from '@/components/shared/Footer'
+import ArenaSections from '@/components/arena/ArenaSections'
 
 export const metadata: Metadata = {
   title: 'The Arena | Monster Gym',

@@ -16,7 +16,9 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The home route entry is `src/app/page.tsx`. Its sections live in `src/components/home/`.
+
+Route entries, layouts, and global styles live in `src/app/`. Page-specific components and their styles live in `src/components/<feature>/`, and reusable UI lives in `src/components/shared/`. Data used across features lives in `src/data/`, and app-wide providers live in `src/providers/`.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

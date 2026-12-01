@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import Footer from '@/components/Footer'
-import Navbar from '@/components/Navbar'
-import PageHeader from '@/components/PageHeader'
-import { arenaExperiencePhoto } from '../arena/arena-content'
-import ClassSchedule from './ClassSchedule'
-import styles from './Classes.module.css'
+import Footer from '@/components/shared/Footer'
+import Navbar from '@/components/shared/Navbar'
+import PageHeader from '@/components/shared/PageHeader'
+import { arenaExperiencePhoto } from '@/data/arena-content'
+import ClassSchedule from '@/components/classes/ClassSchedule'
+import styles from '@/components/classes/Classes.module.css'
 
 export const metadata: Metadata = {
   title: 'Classes | Monster Gym Pokhara',

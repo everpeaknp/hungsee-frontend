@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
 import "./globals.css";
 
 const geistSans = Geist({

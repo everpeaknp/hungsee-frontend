@@ -35,30 +35,6 @@ body {
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-scroll {
-  animation: scroll 25s linear infinite;
-  display: flex;
-  width: max-content;
-}
-
-.group:hover .animate-scroll {
-  animation-play-state: paused !important;
-}
-
-@keyframes revealUp {
-  0% { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(4px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.animate-reveal-up {
-  animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
 /* Admin Theme Overrides */
 .theme-light {
   background-color: #f1f5f9 !important;
