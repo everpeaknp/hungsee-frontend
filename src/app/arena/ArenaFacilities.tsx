@@ -1,16 +1,14 @@
 /* eslint-disable @next/next/no-img-element -- Render Unsplash crops directly, as on the homepage. */
 import type { CSSProperties } from 'react'
 import ArenaFacilityReveals from './ArenaFacilityReveals'
+import ArenaIntro from './ArenaIntro'
 import { facilities } from './arena-content'
 import styles from './Arena.module.css'
 
 export default function ArenaFacilities() {
   return (
     <ArenaFacilityReveals>
-      <header className={styles.intro}>
-        <h2 id="facilities-title">Inside the Arena</h2>
-        <p className={styles.description}>Explore the spaces for training and recovery during your visit.</p>
-      </header>
+      <ArenaIntro />
 
       <div className={styles.facilityStack} style={{ '--facility-count': facilities.length } as CSSProperties}>
         {facilities.map(({ id, title, description, photo, layout }, index) => (

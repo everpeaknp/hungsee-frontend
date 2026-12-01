@@ -38,20 +38,6 @@
   scroll-margin-top: 4.5rem;
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 1rem clamp(1.5rem, 5vw, 5rem);
-  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
-}
-
-.intro h2 {
-  font-size: clamp(2.65rem, 6vw, 5.25rem);
-  line-height: 1;
-  letter-spacing: -.025em;
-}
-
 .facility {
   display: grid;
   grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
@@ -197,7 +183,6 @@
 }
 
 @media (max-width: 767px) {
-  .intro,
   .facility,
   .facility[data-layout='image-right'],
   .facility[data-layout='panorama'] .facilityCopy {

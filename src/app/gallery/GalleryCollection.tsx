@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { galleryCategories, galleryPhotos, thumbnailUrl } from './gallery-content'
 import type { GalleryCategory } from './gallery-content'
 import GalleryLightbox from './GalleryLightbox'
@@ -25,16 +24,33 @@ export default function GalleryCollection() {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
     if (!motion.matches) return
 
+    const tiles = list.querySelectorAll('li')
+    let cancelled = false
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        observer.unobserve(entry.target)
-        if (motion.matches) entry.target.setAttribute('data-revealed', '')
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+
+        const image = target.querySelector('img')
+        const reveal = () => {
+          if (!cancelled) target.removeAttribute('data-reveal-pending')
+        }
+
+        if (image?.decode) void image.decode().then(reveal, reveal)
+        else reveal()
       }
     }, { threshold: .1 })
 
-    list.querySelectorAll('li').forEach(tile => observer.observe(tile))
-    return () => observer.disconnect()
+    for (const tile of tiles) {
+      tile.setAttribute('data-reveal-pending', '')
+      observer.observe(tile)
+    }
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+      tiles.forEach(tile => tile.removeAttribute('data-reveal-pending'))
+    }
   }, [category])
 
   function openPhoto(index: number, trigger: HTMLButtonElement) {
@@ -66,7 +82,7 @@ export default function GalleryCollection() {
 
       <ul key={category} id="gallery-grid" ref={grid} className={styles.grid}>
         {photos.map((photo, index) => (
-          <li key={photo.id} className={styles.tile} style={{ '--tile-delay': `${(index % 3) * 55}ms` } as CSSProperties}>
+          <li key={photo.id} className={styles.tile}>
             <button
               type="button"
               className={styles.photoButton}

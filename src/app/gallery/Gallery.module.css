@@ -250,19 +250,26 @@
   grid-area: next;
 }
 
-@keyframes tile-reveal {
-  from { opacity: .45; transform: translateY(.45rem); }
-  to { opacity: 1; transform: none; }
-}
-
 @keyframes preview-reveal {
   from { opacity: .65; }
   to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tile[data-revealed] {
-    animation: tile-reveal .38s var(--tile-delay) ease-out both;
+  .photoButton picture {
+    transition:
+      opacity .65s ease-out var(--tile-delay, 0ms),
+      transform .82s cubic-bezier(.22, 1, .36, 1) var(--tile-delay, 0ms);
+  }
+
+  .tile[data-reveal-pending]:not(:focus-within) picture {
+    opacity: 0;
+    transform: translateY(clamp(1rem, 2vw, 1.6rem)) scale(.975);
+    transition: none;
+  }
+
+  .photoButton:focus picture {
+    transition: none;
   }
 
   .lightbox[open],
@@ -271,9 +278,23 @@
   }
 }
 
+@media (width < 1024px) {
+  .tile:nth-child(even) {
+    --tile-delay: 100ms;
+  }
+}
+
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tile:nth-child(3n + 2) {
+    --tile-delay: 100ms;
+  }
+
+  .tile:nth-child(3n) {
+    --tile-delay: 200ms;
   }
 }
 

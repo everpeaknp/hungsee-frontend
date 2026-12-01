@@ -18,7 +18,10 @@ export default function ArenaFacilityReveals({ children }: { children: ReactNode
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
         observer.unobserve(entry.target)
-        if (motion.matches) entry.target.closest('article')?.setAttribute('data-revealed', '')
+        if (motion.matches) {
+          const revealTarget = entry.target.closest('article') ?? entry.target
+          revealTarget.setAttribute('data-revealed', '')
+        }
       }
     }, { threshold: .15 })
 
