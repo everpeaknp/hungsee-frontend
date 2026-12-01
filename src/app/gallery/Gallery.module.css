@@ -23,27 +23,6 @@
   transform: none;
 }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: .85rem;
-  font-weight: 700;
-  letter-spacing: .25em;
-  color: var(--gallery-yellow);
-  text-transform: uppercase;
-}
-
-.heading {
-  margin-bottom: 1.5rem;
-  font: 700 clamp(2.5rem, 5vw, 4rem) / 1.1 var(--font-display);
-  text-transform: uppercase;
-}
-
-.headerCopy {
-  max-width: 600px;
-  font-size: 1.1rem;
-  color: var(--gallery-copy);
-}
-
 .collection {
   width: min(100%, 1440px);
   min-width: 0;

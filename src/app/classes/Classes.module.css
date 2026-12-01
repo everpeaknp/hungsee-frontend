@@ -1,0 +1,429 @@
+.page {
+  --classes-deep: #0b1120;
+  --classes-copy: #cbd5e1;
+  --classes-blue: #93c5fd;
+  --classes-yellow: #facc15;
+  --classes-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  background: var(--classes-deep);
+  color: #fff;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 60;
+  inset: .75rem auto auto .75rem;
+  padding: .65rem 1rem;
+  background: #facc15;
+  color: var(--color-foreground);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+.container {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--classes-gutter);
+}
+
+.headerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-block-size: 2.75rem;
+  margin-block-start: .65rem;
+  color: var(--classes-blue);
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.headerLink:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid var(--classes-yellow);
+  outline-offset: 3px;
+}
+
+.discovery {
+  padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(3.5rem, 8vw, 7rem);
+}
+
+.discoveryTitle,
+.timetableHeading h2 {
+  font: 700 clamp(2.15rem, 5.3vw, 4.85rem) / .98 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+}
+
+.discoveryTitle span {
+  color: var(--classes-blue);
+}
+
+.programs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4.75vw, 4.25rem) clamp(1.5rem, 6vw, 6rem);
+  margin-block-start: clamp(1.5rem, 3.2vw, 2.75rem);
+}
+
+.program:nth-child(2) {
+  margin-block-start: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.program:nth-child(3) {
+  justify-self: end;
+  width: 82%;
+}
+
+.program:nth-child(4) {
+  width: 90%;
+  margin-block-start: clamp(.75rem, 3vw, 2.5rem);
+}
+
+.programLink {
+  display: block;
+}
+
+.programPhoto {
+  --program-focus: 50% 55%;
+  aspect-ratio: 1.55;
+  overflow: clip;
+  background: var(--color-foreground);
+}
+
+.program[data-program='hiit-blast'] .programPhoto {
+  --program-focus: 57% 15%;
+  aspect-ratio: 1.38;
+}
+
+.program[data-program='vinyasa-yoga'] .programPhoto {
+  --program-focus: 60% 35%;
+  aspect-ratio: 1.8;
+}
+
+.program[data-program='muay-thai'] .programPhoto {
+  --program-focus: 50% 56%;
+  aspect-ratio: 1.48;
+}
+
+.programPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--program-focus);
+}
+
+.programCaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: .35rem;
+  margin-block-start: .85rem;
+}
+
+.programCaption p {
+  margin-block-end: .3rem;
+  color: var(--classes-blue);
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.programCaption h3 {
+  font: 700 clamp(1.45rem, 3.7vw, 3.45rem) / 1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+}
+
+.programArrow {
+  flex: none;
+  color: var(--classes-copy);
+  font-size: clamp(1.05rem, 2.15vw, 1.7rem);
+  line-height: 1;
+}
+
+.programLink:is(:hover, :focus-visible) .programArrow {
+  color: var(--classes-blue);
+}
+
+.timetable {
+  --classes-rule: rgb(15 23 42 / 18%);
+  --row-columns: minmax(7rem, .75fr) minmax(0, 2.2fr) minmax(6.25rem, .75fr) minmax(3.5rem, auto);
+  scroll-margin-block-start: 4.5rem;
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.timetable :is(a, button):focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.timetableHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+}
+
+.timetableHeading p {
+  color: var(--color-muted-foreground);
+  font-size: .8rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .85rem 1.5rem;
+  margin-block: clamp(1.25rem, 3vw, 2.5rem) 1.35rem;
+}
+
+.dates {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100%, 28rem);
+  border-block-end: 1px solid var(--classes-rule);
+}
+
+.dates button {
+  display: grid;
+  align-content: center;
+  gap: .15rem;
+  min-block-size: 3.25rem;
+  padding: .35rem .1rem;
+  border-block-end: 2px solid transparent;
+  color: var(--color-muted-foreground);
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.dates button span {
+  font-size: .69rem;
+  font-weight: 500;
+}
+
+.dates button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem clamp(.5rem, 1.7vw, 1.25rem);
+}
+
+.filters button {
+  min-block-size: 2.75rem;
+  color: var(--color-muted-foreground);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.filters button[aria-pressed='true'] {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+:is(.dates, .filters) button:hover {
+  color: var(--color-accent);
+}
+
+.columnLabels,
+.session {
+  display: grid;
+  grid-template-columns: var(--row-columns);
+  gap: clamp(.6rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+.columnLabels {
+  padding-block: .65rem;
+  color: var(--color-muted-foreground);
+  font-size: .7rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.sessions,
+.session {
+  border-block-start: 1px solid var(--classes-rule);
+}
+
+.session {
+  min-block-size: 4.65rem;
+  padding-block: .75rem;
+}
+
+.session:first-child {
+  border-block-start: 0;
+}
+
+.sessions {
+  border-block-end: 1px solid var(--classes-rule);
+}
+
+.sessionTime,
+.sessionName {
+  display: grid;
+  min-width: 0;
+  gap: .2rem;
+}
+
+.sessionTime {
+  font-size: .88rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.sessionName h3 {
+  font: 650 clamp(1.2rem, 2.1vw, 1.65rem) / 1.1 var(--font-display);
+  text-wrap: balance;
+}
+
+.sessionDetail,
+.availability {
+  color: var(--color-muted-foreground);
+  font-size: .78rem;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.availability[data-full] {
+  font-weight: 650;
+}
+
+.bookLink {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: .35rem;
+  min-block-size: 2.75rem;
+  color: var(--color-accent);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.bookLink:hover,
+.empty button:hover {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+
+.empty {
+  padding-block: 1.45rem;
+  border-block: 1px solid var(--classes-rule);
+  color: var(--color-muted-foreground);
+  font-size: .92rem;
+}
+
+.empty button {
+  min-block-size: 2.75rem;
+  color: var(--color-accent);
+  font-weight: 650;
+  text-align: start;
+}
+
+@media (width < 42rem) {
+  .programs {
+    gap: 1.65rem .85rem;
+  }
+
+  .program:nth-child(2) {
+    margin-block-start: 1.4rem;
+  }
+
+  .program:nth-child(n+3) {
+    width: 100%;
+  }
+
+  .programPhoto,
+  .program[data-program] .programPhoto {
+    aspect-ratio: .9;
+  }
+
+  .programCaption {
+    margin-block-start: .6rem;
+  }
+
+  .programCaption h3 {
+    font-size: clamp(1.13rem, 5.2vw, 1.65rem);
+  }
+
+  .controls {
+    align-items: start;
+    gap: .45rem;
+    margin-block-end: .75rem;
+  }
+
+  .columnLabels {
+    display: none;
+  }
+
+  .session {
+    grid-template-columns: minmax(3.7rem, .65fr) minmax(0, 1.55fr) 4.65rem;
+    grid-template-areas: 'time name availability' 'time name booking';
+    align-content: center;
+    column-gap: .6rem;
+    row-gap: 0;
+    padding-block: .6rem;
+  }
+
+  .sessionTime {
+    grid-area: time;
+    font-size: .72rem;
+  }
+
+  .sessionName {
+    grid-area: name;
+  }
+
+  .availability {
+    grid-area: availability;
+    justify-self: end;
+  }
+
+  .session:has(.availability[data-full]) .availability {
+    grid-row: 1 / span 2;
+  }
+
+  .bookLink {
+    grid-area: booking;
+    min-block-size: 2.75rem;
+  }
+
+  .sessionDetail,
+  .availability {
+    font-size: .7rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .programPhoto img,
+  .programArrow {
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .programLink:is(:hover, :focus-visible) img {
+    transform: scale(1.04);
+  }
+
+  .programLink:is(:hover, :focus-visible) .programArrow {
+    transform: translate(.15em, .15em);
+  }
+}
