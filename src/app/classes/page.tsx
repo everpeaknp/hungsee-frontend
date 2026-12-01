@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
 import PageHeader from '@/components/PageHeader'
+import { arenaExperiencePhoto } from '../arena/arena-content'
 import ClassSchedule from './ClassSchedule'
 import styles from './Classes.module.css'
 
@@ -23,6 +24,7 @@ export default async function ClassesPage({ searchParams }: {
       <main id="classes-main" className={styles.page} tabIndex={-1}>
         <PageHeader
           title="Classes"
+          photo={{ src: arenaExperiencePhoto.src, width: 1800, height: 950 }}
           action={<a className={styles.headerLink} href="#class-timetable">View timetable <span aria-hidden="true">↓</span></a>}
         />
         <ClassSchedule keepLoginFlag={keepLoginFlag} />
