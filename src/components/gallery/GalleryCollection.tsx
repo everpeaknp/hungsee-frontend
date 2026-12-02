@@ -1,131 +1,120 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { galleryCategories, galleryPhotos, thumbnailUrl } from './gallery-content'
-import type { GalleryCategory } from './gallery-content'
+import { useRef, useState } from 'react'
+import { galleryCategories } from './gallery-content'
+import type { GalleryCategory, GalleryPhoto } from './gallery-content'
+import { beforePanorama, betweenSessions, categoryLabels, categorySpreads, exhibitionPhotos, inMotion } from './gallery-editorial'
 import GalleryLightbox from './GalleryLightbox'
+import GalleryOpening from './GalleryOpening'
+import { GalleryPanorama, GallerySpreads } from './GallerySpreads'
+import useGalleryMotion from './useGalleryMotion'
 import styles from './Gallery.module.css'
 
-const thumbnailSizes = '(min-width: 1440px) 430px, (min-width: 1024px) 30vw, 47vw'
+type ActivePhoto = {
+  index: number
+  photos: readonly GalleryPhoto[]
+  canFullscreen: boolean
+}
 
 export default function GalleryCollection() {
   const [category, setCategory] = useState<GalleryCategory>('All')
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const grid = useRef<HTMLUListElement>(null)
+  const [activePhoto, setActivePhoto] = useState<ActivePhoto | null>(null)
+  const collection = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
 
-  const photos = category === 'All' ? galleryPhotos : galleryPhotos.filter(photo => photo.category === category)
+  useGalleryMotion(collection, category === 'All')
 
-  useEffect(() => {
-    const list = grid.current
-    if (!list || !('IntersectionObserver' in window)) return
+  const filteredSpreads = category === 'All' ? null : categorySpreads(category)
+  const photos = filteredSpreads ? filteredSpreads.flatMap(spread => spread.photos) : exhibitionPhotos
 
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
-    if (!motion.matches) return
-
-    const tiles = list.querySelectorAll('li')
-    let cancelled = false
-    const observer = new IntersectionObserver(entries => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue
-        observer.unobserve(target)
-
-        const image = target.querySelector('img')
-        const reveal = () => {
-          if (!cancelled) target.removeAttribute('data-reveal-pending')
-        }
-
-        if (image?.decode) void image.decode().then(reveal, reveal)
-        else reveal()
-      }
-    }, { threshold: .1 })
-
-    for (const tile of tiles) {
-      tile.setAttribute('data-reveal-pending', '')
-      observer.observe(tile)
-    }
-
-    return () => {
-      cancelled = true
-      observer.disconnect()
-      tiles.forEach(tile => tile.removeAttribute('data-reveal-pending'))
-    }
-  }, [category])
-
-  function openPhoto(index: number, trigger: HTMLButtonElement) {
+  function openPhoto(photo: GalleryPhoto, trigger: HTMLButtonElement, sequence: readonly GalleryPhoto[]) {
     opener.current = trigger
-    setActiveIndex(index)
+    setActivePhoto({
+      index: sequence.indexOf(photo),
+      photos: sequence,
+      canFullscreen: Boolean(document.fullscreenEnabled && Element.prototype.requestFullscreen),
+    })
     dialog.current?.showModal()
   }
 
+  function openCollectionPhoto(photo: GalleryPhoto, trigger: HTMLButtonElement) {
+    openPhoto(photo, trigger, photos)
+  }
+
   function movePhoto(offset: number) {
-    setActiveIndex(index => index === null ? null : (index + offset + photos.length) % photos.length)
+    setActivePhoto(active => active && ({
+      ...active,
+      index: (active.index + offset + active.photos.length) % active.photos.length,
+    }))
+  }
+
+  function closePhoto() {
+    if (dialog.current?.open) return
+    setActivePhoto(null)
+    opener.current?.focus({ preventScroll: true })
   }
 
   return (
-    <section className={styles.collection} aria-label="Gallery photos">
-      <div className={styles.filters} role="group" aria-label="Filter photos by category">
-        {galleryCategories.map(filter => (
-          <button
-            key={filter}
-            type="button"
-            aria-pressed={filter === category}
-            aria-controls="gallery-grid"
-            onClick={() => setCategory(filter)}
-          >
-            {filter}
-          </button>
-        ))}
-      </div>
-      <p className="sr-only" role="status">{photos.length} {category === 'All' ? 'gallery' : category} photos</p>
+    <>
+      <GalleryOpening onOpen={(photo, trigger) => openPhoto(photo, trigger, exhibitionPhotos)} />
 
-      <ul key={category} id="gallery-grid" ref={grid} className={styles.grid}>
-        {photos.map((photo, index) => (
-          <li key={photo.id} className={styles.tile}>
-            <button
-              type="button"
-              className={styles.photoButton}
-              aria-label={`View photo: ${photo.alt}`}
-              aria-haspopup="dialog"
-              onClick={event => openPhoto(index, event.currentTarget)}
-            >
-              <picture>
-                <source
-                  media="(max-width: 639px)"
-                  srcSet={`${thumbnailUrl(photo, 360, 1)} 360w, ${thumbnailUrl(photo, 620, 1)} 620w`}
-                  sizes={thumbnailSizes}
-                />
-                <img
-                  src={thumbnailUrl(photo, 840, 1.6)}
-                  srcSet={`${thumbnailUrl(photo, 480, 1.6)} 480w, ${thumbnailUrl(photo, 840, 1.6)} 840w`}
-                  sizes={thumbnailSizes}
-                  alt={photo.alt}
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  width={840}
-                  height={525}
-                />
-              </picture>
-              <span className={styles.previewIcon} aria-hidden="true">+</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <section className={styles.collection} aria-labelledby="collection-title" ref={collection}>
+        <div className={styles.container}>
+          <div className={styles.collectionBar}>
+            <h2 id="collection-title">The collection</h2>
+            <p className={styles.photoCount} role="status">{photos.length} photographs</p>
+            <div className={styles.filters} role="group" aria-label="Filter photographs by category">
+              {galleryCategories.map(filter => (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={filter === category}
+                  aria-controls="gallery-grid"
+                  onClick={() => setCategory(filter)}
+                >
+                  {categoryLabels[filter]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
 
-      <p className={styles.photoNote}>Illustrative photography from Unsplash</p>
+        <div id="gallery-grid">
+          <div key={category} className={filteredSpreads ? styles.filteredGrid : undefined}>
+            {filteredSpreads ? (
+              <GallerySpreads spreads={filteredSpreads} onOpen={openCollectionPhoto} />
+            ) : (
+              <>
+                <GallerySpreads spreads={beforePanorama} onOpen={openCollectionPhoto} />
+                <GalleryPanorama onOpen={openCollectionPhoto} />
+                <div className={styles.navyChapter}>
+                  <div className={styles.container}><h3 className={styles.chapterTitle}>In motion</h3></div>
+                  <GallerySpreads spreads={inMotion} onOpen={openCollectionPhoto} />
+                </div>
+                <div className={styles.paperChapter}>
+                  <div className={styles.container}><h3 className={styles.chapterTitle}>Between sessions</h3></div>
+                  <GallerySpreads spreads={betweenSessions} onOpen={openCollectionPhoto} />
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className={`${styles.container} ${styles.photoNote}`}>
+          <p>Illustrative photography from Unsplash</p>
+        </div>
+      </section>
 
       <GalleryLightbox
         dialogRef={dialog}
-        photo={activeIndex === null ? undefined : photos[activeIndex]}
-        index={activeIndex ?? 0}
-        count={photos.length}
+        photo={activePhoto?.photos[activePhoto.index]}
+        index={activePhoto?.index ?? 0}
+        count={activePhoto?.photos.length ?? 0}
+        canFullscreen={activePhoto?.canFullscreen ?? false}
         onMove={movePhoto}
-        onClose={() => {
-          setActiveIndex(null)
-          opener.current?.focus({ preventScroll: true })
-        }}
+        onClose={closePhoto}
       />
-    </section>
+    </>
   )
 }

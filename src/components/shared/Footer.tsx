@@ -1,67 +1,106 @@
-"use client"
+'use client'
+
+import { useEffect, useRef } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import styles from './Footer.module.css'
+
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'The Arena', href: '/arena' },
+  { label: 'Classes', href: '/classes' },
+  { label: 'Gallery', href: '/gallery' },
+]
+const revealThreshold = 0.15
+
+function scrollToTop() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
+}
 
 export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!footerRef.current || !('IntersectionObserver' in window)) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < revealThreshold) continue
+        target.removeAttribute('data-footer-pending')
+        observer.unobserve(target)
+      }
+    }, { threshold: revealThreshold })
+
+    for (const target of footerRef.current.querySelectorAll('[data-footer-reveal]')) {
+      if (target.getBoundingClientRect().top < window.innerHeight) continue
+      target.setAttribute('data-footer-pending', '')
+      observer.observe(target)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <footer className="text-white pt-16 pb-12 px-8 bg-[#0b1120]">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-        <div>
-          <div className="mb-6">
-            <span style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, letterSpacing: '0.05em', color: '#ffffff', display: 'block', lineHeight: 1 }}>MONSTER</span>
-            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.7rem', letterSpacing: '0.25em', color: '#facc15', textTransform: 'uppercase', fontWeight: 700 }}>Gym</span>
+    <footer ref={footerRef} className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.closing}>
+          <div className={styles.statement}>
+            <h2 className={styles.headline}>
+              <span>Built to be</span>
+              <span>Stronger.</span>
+            </h2>
+            <p>Lift with purpose and find your people at Monster Gym.</p>
+            <Link href="/register" className={styles.cta}>
+              Become a member
+              <span aria-hidden="true">↗</span>
+            </Link>
           </div>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.95rem', lineHeight: 1.8, color: '#64748b', maxWidth: '280px' }}>Empowering your fitness journey with aesthetic environments and standard equipments.</p>
-        </div>
-
-        <div>
-          <h4 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#ffffff', marginBottom: '2rem' }}>Explore</h4>
-          <ul className="space-y-3">
-            {['About Us', 'Classes & Programs', 'Trainers', 'Booking', 'Contact'].map(l => (
-              <li key={l}>
-                <a href="#" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#64748b', textDecoration: 'none', transition: 'color 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#64748b')}
-                >{l}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#ffffff', marginBottom: '2rem' }}>Legal</h4>
-          <ul className="space-y-3">
-            {['Privacy Policy', 'Terms of Service', 'Refund Policy'].map(l => (
-              <li key={l}>
-                <a href="#" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#64748b', textDecoration: 'none', transition: 'color 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#64748b')}
-                >{l}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#ffffff', marginBottom: '2rem' }}>Newsletter</h4>
-          <form onSubmit={e => e.preventDefault()} className="flex flex-col gap-3">
-            <input
-              type="email"
-              placeholder="Your email address"
-              style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '1rem', fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#ffffff', outline: 'none' }}
+          <div className={styles.photo}>
+            <Image
+              src="/images/arena/strength.webp"
+              alt="An athlete setting up for a barbell deadlift"
+              fill
+              sizes="(max-width: 767px) 90vw, (max-width: 1600px) 39vw, 625px"
             />
-            <button
-              type="submit"
-              style={{ background: '#ffffff', border: 'none', padding: '1rem', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0f172a', transition: 'background 0.2s' }}
-              onMouseEnter={e => (e.currentTarget.style.background = '#93c5fd')}
-              onMouseLeave={e => (e.currentTarget.style.background = '#ffffff')}
-            >
-              Subscribe
-            </button>
-          </form>
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-white/5 pt-8 max-w-[1400px] mx-auto">
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', letterSpacing: '0.15em', color: '#475569', textTransform: 'uppercase' }}>© 2026 Monster Gym. All Rights Reserved.</p>
+        <div className={styles.details} data-footer-reveal>
+          <nav className={styles.group} aria-label="Footer navigation">
+            <h3>Explore</h3>
+            <ul className={styles.links}>
+              {navigation.map(({ label, href }) => (
+                <li key={href}><Link href={href}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.group}>
+            <h3>Visit the gym</h3>
+            <address>
+              123 Lakeside Road<br />
+              Pokhara, Nepal 33700
+            </address>
+            <p>Mon–Fri · Open 24 hours<br />Sat–Sun · 6 am–10 pm</p>
+          </div>
+        </div>
+
+        <div className={styles.wordmark} data-footer-reveal>
+          <span>MONSTER</span>
+        </div>
+
+        <div className={styles.utility}>
+          <p>© {new Date().getFullYear()} Monster Gym</p>
+          <ul className={styles.legal}>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+          </ul>
+          <button type="button" className={styles.backToTop} onClick={scrollToTop}>
+            Back to top <span aria-hidden="true">↑</span>
+          </button>
+        </div>
       </div>
     </footer>
   )

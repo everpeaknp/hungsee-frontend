@@ -1,142 +1,224 @@
 'use client'
 
-/* eslint-disable @next/next/no-img-element -- Render Unsplash crops directly, as on the homepage. */
-import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, UIEvent } from 'react'
+/* eslint-disable @next/next/no-img-element -- Preserve the existing Arena photography. */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { equipmentCategories } from '@/data/arena-content'
-import styles from './ArenaExplore.module.css'
+import { arenaDesktopMotion, navbarHeight } from './arena-motion'
+import arena from './Arena.module.css'
+import styles from './ArenaEquipment.module.css'
 
-const equipmentCount = equipmentCategories.length
-const categoryScrollBuffer = .07
-const pinnedShowcase = '(min-width: 56rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
+const desktopExhibition = `${arenaDesktopMotion} and (pointer: fine), ${arenaDesktopMotion} and (pointer: none)`
+const lastIndex = equipmentCategories.length - 1
 
-function scrollRange(track: HTMLDivElement, stage: HTMLDivElement) {
-  const bounds = track.getBoundingClientRect()
-  const inset = parseFloat(getComputedStyle(stage).top)
-  return { start: bounds.top + window.scrollY - inset, travel: bounds.height - stage.offsetHeight }
+function panelStep(track: HTMLOListElement) {
+  const [first, second] = Array.from(track.children)
+  if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return 0
+  return second.offsetLeft - first.offsetLeft
 }
 
-function getSwipeIndex(list: HTMLUListElement) {
-  const nextSlide = list.children[1]
-  if (!(nextSlide instanceof HTMLElement) || nextSlide.offsetLeft <= 0) return 0
-
-  const index = Math.round(list.scrollLeft / nextSlide.offsetLeft)
-  return Math.max(0, Math.min(index, equipmentCount - 1))
+function formatIndex(index: number) {
+  return String(index + 1).padStart(2, '0')
 }
 
 export default function ArenaEquipment() {
-  const track = useRef<HTMLDivElement>(null)
-  const stage = useRef<HTMLDivElement>(null)
-  const photos = useRef<HTMLUListElement>(null)
-  const [active, setActive] = useState<number | null>(null)
-  const [swipeIndex, setSwipeIndex] = useState(0)
+  const [active, setActive] = useState(0)
+  const sectionRef = useRef<HTMLElement>(null)
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLOListElement>(null)
 
-  useEffect(() => {
-    const trackElement = track.current
-    const stageElement = stage.current
-    if (!trackElement || !stageElement) return
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const viewport = viewportRef.current
+    const track = trackRef.current
+    if (!section || !viewport || !track) return
 
-    const motion = window.matchMedia(pinnedShowcase)
-    let frame = 0
-    let lastProgress = -1
-    let lastIndex = -1
+    gsap.registerPlugin(ScrollTrigger)
+    const media = gsap.matchMedia(section)
+    media.add(desktopExhibition, () => {
+      section.setAttribute('data-equipment-motion', '')
+      section.style.removeProperty('--native-progress')
+      viewport.scrollLeft = 0
+      let travel = 0
+      let step = 0
+      let refreshFrame: number | undefined
 
-    const update = () => {
-      frame = 0
-
-      if (!motion.matches) {
-        if (lastIndex >= 0) {
-          setActive(null)
-          if (photos.current) setSwipeIndex(getSwipeIndex(photos.current))
-        }
-        lastProgress = -1
-        lastIndex = -1
-        trackElement.style.removeProperty('--equipment-parallax')
-        return
+      function measure() {
+        if (!section || !track || !viewport) return
+        travel = Math.max(0, track.scrollWidth - viewport.clientWidth)
+        step = panelStep(track)
+        section.style.setProperty('--equipment-travel', `${travel}px`)
       }
 
-      const { start, travel } = scrollRange(trackElement, stageElement)
-      if (travel <= 0) return
+      function refresh() {
+        if (refreshFrame !== undefined) return
+        refreshFrame = window.requestAnimationFrame(() => {
+          refreshFrame = undefined
+          ScrollTrigger.refresh()
+        })
+      }
 
-      const progress = Math.max(0, Math.min(1, (window.scrollY - start) / travel))
-      if (progress === lastProgress) return
-      lastProgress = progress
-      trackElement.style.setProperty('--equipment-parallax', `${(progress - .5) * 32}px`)
+      measure()
+      ScrollTrigger.addEventListener('refreshInit', measure)
 
-      const position = progress * equipmentCount
-      const index = Math.min(equipmentCount - 1, Math.floor(position))
-      if (index === lastIndex) return
+      const move = gsap.to(track, {
+        x: () => -travel,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: () => `top top+=${navbarHeight(section)}`,
+          end: () => `+=${travel}`,
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: trigger => {
+            const offset = trigger.progress * travel
+            setActive(step ? Math.min(lastIndex, Math.round(offset / step)) : 0)
+            section.style.setProperty('--equipment-progress', String(trigger.progress))
+          },
+        },
+      })
 
-      // Hold the current category through small reversals near its boundary.
-      const boundary = index > lastIndex ? lastIndex + 1 : lastIndex
-      if (lastIndex >= 0 && Math.abs(position - boundary) < categoryScrollBuffer) return
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 86%',
+          end: () => `top top+=${navbarHeight(section)}`,
+          scrub: true,
+        },
+      })
+        .fromTo('[data-equipment-heading]', { yPercent: 95 }, { yPercent: 0, ease: 'power2.out', duration: .65 }, 0)
+        .fromTo(viewport, { '--equipment-entrance': 1 }, { '--equipment-entrance': 0, ease: 'power2.out', duration: .72 }, .18)
 
-      lastIndex = index
-      setActive(index)
-    }
+      track.querySelectorAll<HTMLElement>('[data-equipment-panel]').forEach((panel, index) => {
+        const image = panel.querySelector('img')
+        const title = panel.querySelector('[data-equipment-title]')
+        const caption = panel.querySelector('[data-equipment-caption]')
+        if (image) {
+          gsap.fromTo(image, { xPercent: -2.5 }, {
+            xPercent: 2.5,
+            ease: 'none',
+            scrollTrigger: { trigger: panel, containerAnimation: move, start: 'left right', end: 'right left', scrub: true },
+          })
+        }
+        if (index > 0 && title) {
+          gsap.fromTo(title, { yPercent: 98 }, {
+            yPercent: 0,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: panel, containerAnimation: move, start: 'left 72%', end: 'left 57%', scrub: true },
+          })
+        }
+        if (index < lastIndex && caption) {
+          gsap.fromTo(caption, { '--caption-exit': 0 }, {
+            '--caption-exit': 1,
+            ease: 'none',
+            scrollTrigger: { trigger: panel, containerAnimation: move, start: 'left 6%', end: 'left 1%', scrub: true },
+          })
+        }
+      })
 
-    function scheduleUpdate() {
-      if (!frame && (motion.matches || lastProgress >= 0)) frame = requestAnimationFrame(update)
-    }
+      const observer = new ResizeObserver(refresh)
+      observer.observe(viewport)
+      observer.observe(track)
+      track.addEventListener('load', refresh, true)
+      refresh()
 
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
-    motion.addEventListener('change', scheduleUpdate)
-    const observer = new ResizeObserver(scheduleUpdate)
-    observer.observe(trackElement)
-    scheduleUpdate()
+      return () => {
+        observer.disconnect()
+        track.removeEventListener('load', refresh, true)
+        ScrollTrigger.removeEventListener('refreshInit', measure)
+        if (refreshFrame !== undefined) window.cancelAnimationFrame(refreshFrame)
+        section.removeAttribute('data-equipment-motion')
+        section.style.removeProperty('--equipment-travel')
+        section.style.removeProperty('--equipment-progress')
+        setActive(0)
+      }
+    })
 
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-      motion.removeEventListener('change', scheduleUpdate)
-      observer.disconnect()
-    }
+    return () => media.revert()
   }, [])
 
-  function updateSwipeIndex(event: UIEvent<HTMLUListElement>) {
-    if (active === null) setSwipeIndex(getSwipeIndex(event.currentTarget))
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      section.querySelectorAll('img').forEach(image => { image.loading = 'eager' })
+      observer.disconnect()
+    }, { rootMargin: '1100px 0px' })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
+  function updateNativeProgress() {
+    const section = sectionRef.current
+    const viewport = viewportRef.current
+    const track = trackRef.current
+    if (!section || !viewport || !track || section.hasAttribute('data-equipment-motion')) return
+    const step = panelStep(track)
+    const travel = viewport.scrollWidth - viewport.clientWidth
+    const index = step ? Math.round(viewport.scrollLeft / step) : 0
+    const atEnd = travel > 0 && viewport.scrollLeft >= travel - 1
+    setActive(atEnd ? lastIndex : Math.min(lastIndex, index))
+    section.style.setProperty('--native-progress', String(travel > 0 ? Math.min(1, viewport.scrollLeft / travel) : 0))
   }
 
-  const current = (active ?? swipeIndex) + 1
+  function moveNative(direction: number) {
+    const viewport = viewportRef.current
+    const track = trackRef.current
+    if (!viewport || !track) return
+    const next = Math.max(0, Math.min(lastIndex, active + direction))
+    viewport.scrollTo({
+      left: next * panelStep(track),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
 
   return (
-    <section className={styles.section} aria-labelledby="arena-equipment">
-      <div ref={track} className={styles.equipmentTrack} style={{ '--equipment-count': equipmentCount } as CSSProperties}>
-        <div ref={stage} className={styles.equipmentStage}>
-          <header className={styles.equipmentHeader}>
-            <h2 id="arena-equipment" className={styles.equipmentTitle}>Equipment showcase</h2>
-            <div className={styles.equipmentIndicator}>
-              <span className="sr-only">Category {current} of {equipmentCount}</span>
-              <span aria-hidden="true">{String(current).padStart(2, '0')}</span>
-              <span className={styles.equipmentRule} aria-hidden="true" />
-              <span aria-hidden="true">{String(equipmentCount).padStart(2, '0')}</span>
+    <section ref={sectionRef} className={styles.equipment} aria-labelledby="arena-equipment" data-arena-equipment>
+      <div className={styles.stage} data-equipment-stage>
+        <header className={`${arena.container} ${styles.header}`}>
+          <div>
+            <p className={styles.label}>The Arena</p>
+            <h2 id="arena-equipment" className={styles.headingMask}>
+              <span data-equipment-heading>Equipment showcase</span>
+            </h2>
+          </div>
+          <div className={styles.navigation}>
+            <span className={styles.counter} aria-label={`Equipment ${active + 1} of ${equipmentCategories.length}`}>
+              {formatIndex(active)} <span aria-hidden="true">/</span> {formatIndex(lastIndex)}
+            </span>
+            <span className={styles.progress} aria-hidden="true">
+              <span />
+            </span>
+            <div className={styles.controls}>
+              <button type="button" aria-label="Previous equipment" disabled={active === 0} onClick={() => moveNative(-1)}>‹</button>
+              <button type="button" aria-label="Next equipment" disabled={active === lastIndex} onClick={() => moveNative(1)}>›</button>
             </div>
-          </header>
-
-          <ul
-            ref={photos}
-            className={styles.equipmentPhotos}
-            aria-label="Equipment categories"
-            tabIndex={active === null ? 0 : undefined}
-            onScroll={updateSwipeIndex}
-          >
-            {equipmentCategories.map(({ id, title, photo }, index) => (
-              <li
-                key={id}
-                className={styles.equipmentPhoto}
-                data-equipment={id}
-                data-active={index === (active ?? 0)}
-                aria-hidden={active !== null && index !== active ? true : undefined}
-              >
-                <div className={styles.equipmentFrame}>
-                  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+          </div>
+        </header>
+        <div
+          ref={viewportRef}
+          className={styles.viewport}
+          role="region"
+          aria-label="Equipment exhibition"
+          tabIndex={0}
+          onScroll={updateNativeProgress}
+        >
+          <ol ref={trackRef} className={styles.track} data-equipment-track>
+            {equipmentCategories.map(({ id, title, description, photo }, index) => (
+              <li className={styles.panel} key={id} data-equipment-panel data-equipment={id}>
+                <figure className={styles.photo}>
+                  <img src={photo.src} alt={photo.alt} loading={index < 2 ? 'eager' : 'lazy'} fetchPriority="low" decoding="async" />
+                </figure>
+                <div className={styles.caption} data-equipment-caption>
+                  <span className={styles.index} aria-hidden="true">{formatIndex(index)}</span>
+                  <h3 className={styles.titleMask}><span data-equipment-title>{title}</span></h3>
+                  <p>{description}</p>
                 </div>
-                <div className={styles.equipmentCaption}><h3>{title}</h3></div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </div>
     </section>

@@ -1,78 +1,207 @@
 .arena {
-  --arena-deep: #0b1120;
-  --arena-line: rgb(255 255 255 / 14%);
+  --arena-navy: #0f172a;
+  --arena-dark: #0b1120;
+  --arena-paper: #e8ebef;
   --arena-yellow: #facc15;
-  --arena-blue: #93c5fd;
-  --arena-copy: #cbd5e1;
-  --arena-gutter: clamp(1.25rem, 5vw, 4.5rem);
-  background: var(--color-foreground);
+  --arena-gutter: clamp(1.25rem, 5.2vw, 5.5rem);
+  --arena-grid-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  --arena-section-space: clamp(3.25rem, 6.8vw, 7rem);
+  --arena-light-copy: #cbd5e1;
+  --arena-dark-copy: #334155;
+  --arena-display: var(--font-display);
+  --arena-nav: 68px;
+  --arena-view: calc(100dvh - var(--arena-nav));
+  --arena-inset: max(var(--arena-gutter), calc((100% - 98rem) / 2 + var(--arena-gutter)));
+  background: var(--arena-dark);
   color: #fff;
+  font-family: var(--font-sans);
 }
 
 .container {
-  width: min(100%, 1440px);
+  width: min(100%, 98rem);
   margin-inline: auto;
   padding-inline: var(--arena-gutter);
 }
 
 .arena :is(h1, h2, h3) {
-  font-family: var(--font-display);
+  font-family: var(--arena-display);
   font-weight: 700;
   text-transform: uppercase;
 }
 
-.arena a:focus-visible {
-  outline: 2px solid var(--arena-yellow);
+.arena :is(a, button, video, [role='tabpanel']):focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 5px;
 }
 
 .description {
-  max-width: 42ch;
-  color: var(--arena-copy);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  line-height: 1.75;
+  max-inline-size: 43ch;
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+.hero {
+  padding-block-start: clamp(7.4rem, 10vw, 9rem);
+  background: var(--arena-dark);
+}
+
+.heroLocation {
+  color: var(--arena-yellow);
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.heroLocation span {
+  margin-inline: .22em;
+}
+
+.heroHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--arena-grid-gap);
+  margin-block: clamp(.6rem, 1.1vw, 1.1rem) clamp(1.35rem, 2.5vw, 2.5rem);
+}
+
+.heroTitle {
+  overflow: clip;
+  padding-block-end: .1em;
+  font-size: clamp(4rem, 11.5vw, 11.25rem);
+  line-height: .89;
+  letter-spacing: -.045em;
+}
+
+.heroMask,
+.heroTitle > span {
+  overflow: clip;
+}
+
+.heroTitle > span {
+  display: inline-block;
+  padding-block-end: .1em;
+}
+
+.heroTitle > span > span {
+  display: block;
+}
+
+.heroDescription {
+  max-inline-size: 26ch;
+  margin-block-end: .65rem;
+  color: var(--arena-light-copy);
+  font-size: clamp(1rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.heroPhoto {
+  block-size: clamp(19rem, 63svh, 48rem);
+  overflow: clip;
+  clip-path: inset(0 calc(var(--hero-inset, 0) * var(--arena-inset)) 0);
+  background: var(--arena-navy);
+}
+
+.heroImage {
+  block-size: 100%;
+  clip-path: inset(calc(100% * var(--hero-photo-reveal, 0)) 0 0);
+}
+
+.heroPhoto img,
+.facilityPhoto img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.heroPhoto img {
+  object-position: 53% 51%;
 }
 
 .facilities {
-  padding-block: clamp(2.75rem, 5vw, 4.75rem) clamp(3.5rem, 8vw, 7rem);
-  scroll-margin-top: 4.5rem;
+  padding-block: clamp(2.5rem, 5.2vw, 5.5rem) clamp(1rem, 2.5vw, 2.25rem);
+  scroll-margin-top: var(--arena-nav);
+  background: var(--arena-paper);
+  color: var(--arena-navy);
+}
+
+.facilities .description {
+  color: var(--arena-dark-copy);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--arena-grid-gap);
+  padding-block-end: clamp(1.5rem, 3vw, 3rem);
+  border-block-end: 1px solid rgb(15 23 42 / 23%);
+}
+
+.introTitle {
+  font-size: clamp(2.55rem, 6.2vw, 6.4rem);
+  line-height: .96;
+  letter-spacing: -.035em;
+}
+
+.intro .description {
+  margin-block-end: .15rem;
+}
+
+.facilityGrid {
+  margin-block-start: clamp(1rem, 2vw, 1.85rem);
+  isolation: isolate;
 }
 
 .facility {
+  min-inline-size: 0;
+  scroll-margin-top: var(--arena-nav);
+}
+
+.facility + .facility {
+  margin-block-start: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.facilitySurface {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
-  grid-template-areas: 'photo copy';
+  grid-template-columns: minmax(0, 7.7fr) minmax(0, 4.3fr);
   align-items: center;
-  gap: clamp(1.5rem, 6vw, 6rem);
-  margin-block-start: clamp(2.5rem, 6vw, 5.5rem);
-  padding-block-start: clamp(2.5rem, 6vw, 5.5rem);
-  border-block-start: 1px solid var(--arena-line);
-  scroll-margin-top: 4.5rem;
+  gap: var(--arena-grid-gap);
+  background: #f3f5f7;
+  border-block-start: 1px solid rgb(15 23 42 / 25%);
+  padding: clamp(.7rem, 1.5vw, 1.5rem);
+  transform-origin: top center;
 }
 
-.facility[data-layout='image-right'] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr);
-  grid-template-areas: 'copy photo';
-}
-
-.facility[data-layout='panorama'] {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'photo' 'copy';
-  gap: clamp(1.15rem, 2.5vw, 2rem);
-  margin-block-start: 0;
-  padding-block-start: 0;
-  border: 0;
+.facilityPhoto {
+  aspect-ratio: 1.65;
+  overflow: clip;
+  background: #cbd2dc;
 }
 
 .facilityCopy {
-  grid-area: copy;
-  min-width: 0;
+  padding: clamp(.25rem, 1.3vw, 1.1rem);
+}
+
+.facilityIndex {
+  display: inline-block;
+  margin-block-end: .65rem;
+  padding-block-end: .35rem;
+  border-block-end: 2px solid var(--arena-yellow);
+  color: var(--arena-dark-copy);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: .08em;
 }
 
 .facilityCopy h3 {
-  font-size: clamp(2.125rem, 4.6vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: -.015em;
+  max-inline-size: 15ch;
+  font-size: clamp(2rem, min(4.5vw, 8svh), 5.5rem);
+  line-height: 1;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
@@ -80,122 +209,70 @@
   margin-block-start: .75rem;
 }
 
-.facility[data-layout='panorama'] .facilityCopy {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: .65rem clamp(1.5rem, 5vw, 5rem);
-}
-
-.facility[data-layout='panorama'] .description {
-  margin: 0;
-}
-
-.facilityPhoto {
-  position: relative;
-  grid-area: photo;
-  min-width: 0;
-  aspect-ratio: 16 / 11;
-  overflow: clip;
-  background: var(--arena-deep);
-}
-
-.facilityPhoto img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 52%;
-}
-
-.facility[data-layout='panorama'] .facilityPhoto {
-  aspect-ratio: 2.6;
-}
-
-.photoCredit {
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  color: var(--arena-copy);
-  font-size: .8125rem;
-}
-
-@keyframes reveal-from-left {
-  from { clip-path: polygon(0 0, 30% 0, 16% 100%, 0 100%); }
-  to { clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%); }
-}
-
-@keyframes reveal-from-right {
-  from { clip-path: polygon(70% 0, 100% 0, 100% 100%, 84% 100%); }
-  to { clip-path: polygon(-14% 0, 100% 0, 100% 100%, 0 100%); }
-}
-
-@keyframes facility-copy {
-  from { opacity: .82; transform: translateY(.45rem); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .facility[data-revealed] .facilityPhoto img {
-    animation: reveal-from-right .72s cubic-bezier(.23, 1, .45, 1) both;
-  }
-
-  .facility[data-revealed]:nth-of-type(even) .facilityPhoto img {
-    animation-name: reveal-from-left;
-  }
-
-  .facility[data-revealed]:is([data-layout='image-left'], [data-layout='image-right']) .facilityCopy {
-    animation: facility-copy .44s ease-out both;
-  }
-}
-
-@media (min-width: 64rem) and (min-height: 45rem) and (prefers-reduced-motion: no-preference) {
-  .facilityStack {
-    --stack-top: 5.25rem;
-    --stack-edge: 1.25rem;
-    --stack-height: min(42rem, calc(100svh - var(--stack-top) - (var(--facility-count) - 1) * var(--stack-edge) - 2rem));
-    isolation: isolate;
-  }
-
-  .facilityStack .facility {
+@media (min-width: 58rem) and (min-height: 39rem) and (prefers-reduced-motion: no-preference) {
+  .facility {
+    --panel-edge: .75rem;
     position: sticky;
-    top: calc(var(--stack-top) + var(--facility-index) * var(--stack-edge));
-    z-index: calc(var(--facility-index) + 1);
-    block-size: var(--stack-height);
+    top: calc(var(--arena-nav) + var(--panel-offset, 0px));
+  }
+
+  .facility[data-panel-index='1'] { --panel-offset: var(--panel-edge); }
+  .facility[data-panel-index='2'] { --panel-offset: calc(2 * var(--panel-edge)); }
+
+  .facility + .facility {
+    margin-block-start: 0;
+  }
+
+  .facilitySurface {
+    block-size: calc(var(--arena-view) - 2 * var(--panel-edge));
     grid-template-rows: minmax(0, 1fr);
-    padding-block: .75rem 1.25rem;
-    border-block-start: 1px solid var(--arena-line);
-    background: var(--color-foreground);
-    box-shadow: 0 -.35rem 1rem rgb(11 17 32 / 28%);
   }
 
-  .facilityStack .facility[data-layout='panorama'] {
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-
-  .facilityStack .facilityPhoto {
-    width: 100%;
-    max-block-size: 100%;
+  .facilityPhoto {
+    align-self: stretch;
     min-block-size: 0;
-  }
-
-  .facilityStack .facility[data-layout='panorama'] .facilityPhoto {
-    align-self: start;
+    aspect-ratio: auto;
   }
 }
 
-@media (max-width: 767px) {
-  .facility,
-  .facility[data-layout='image-right'],
-  .facility[data-layout='panorama'] .facilityCopy {
+@media (width < 48rem) {
+  .hero {
+    padding-block-start: 7rem;
+  }
+
+  .heroHeading,
+  .intro {
     grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
   }
 
-  .facility,
-  .facility[data-layout='image-right'] {
-    grid-template-areas: 'photo' 'copy';
-    gap: 1.15rem;
+  .heroTitle {
+    font-size: clamp(3.9rem, 15vw, 6.65rem);
   }
 
-  .facility[data-layout='panorama'] .facilityPhoto {
-    aspect-ratio: 16 / 10;
+  .heroDescription {
+    max-inline-size: 35ch;
+    margin: 0;
+  }
+
+  .heroPhoto {
+    block-size: clamp(16rem, 44svh, 25rem);
+  }
+
+  .introTitle {
+    font-size: clamp(2.1rem, 10.2vw, 4.25rem);
+  }
+
+  .facilitySurface {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+  }
+
+  .facilityPhoto {
+    aspect-ratio: 1.45;
+  }
+
+  .facilityCopy {
+    padding: .2rem .35rem .55rem;
   }
 }

@@ -1,10 +1,10 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- Use the original Unsplash composition in the preview. */
-import { useRef } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
 import type { KeyboardEvent, RefObject, TouchEvent } from 'react'
-import { fullPhotoUrl } from './gallery-content'
 import type { GalleryPhoto } from './gallery-content'
+import { galleryImage, gallerySourceSet } from './gallery-editorial'
 import styles from './Gallery.module.css'
 
 type GalleryLightboxProps = {
@@ -12,12 +12,38 @@ type GalleryLightboxProps = {
   photo: GalleryPhoto | undefined
   index: number
   count: number
+  canFullscreen: boolean
   onMove: (offset: number) => void
   onClose: () => void
 }
 
-export default function GalleryLightbox({ dialogRef, photo, index, count, onMove, onClose }: GalleryLightboxProps) {
+function subscribeToFullscreen(callback: () => void) {
+  document.addEventListener('fullscreenchange', callback)
+  return () => document.removeEventListener('fullscreenchange', callback)
+}
+
+function isGalleryFullscreen() {
+  return document.fullscreenElement?.hasAttribute('data-gallery-lightbox-layout') ?? false
+}
+
+export default function GalleryLightbox({ dialogRef, photo, index, count, canFullscreen, onMove, onClose }: GalleryLightboxProps) {
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
+  const layout = useRef<HTMLDivElement>(null)
+  const isFullscreen = useSyncExternalStore(subscribeToFullscreen, isGalleryFullscreen, () => false)
+
+  async function toggleFullscreen() {
+    try {
+      if (isFullscreen) await document.exitFullscreen()
+      else await layout.current?.requestFullscreen()
+    } catch {
+      // The viewport-sized preview remains open if browser fullscreen is unavailable.
+    }
+  }
+
+  function handleClose() {
+    if (document.fullscreenElement === layout.current) void document.exitFullscreen().catch(() => {})
+    onClose()
+  }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -55,20 +81,25 @@ export default function GalleryLightbox({ dialogRef, photo, index, count, onMove
   }
 
   return (
-    <dialog ref={dialogRef} className={styles.lightbox} aria-label="Photo preview" onClose={onClose} onKeyDown={handleKeyDown}>
-      <div className={styles.lightboxLayout}>
+    <dialog ref={dialogRef} className={styles.lightbox} aria-label="Photo preview" onClose={handleClose} onKeyDown={handleKeyDown}>
+      <div className={styles.lightboxLayout} ref={layout} data-gallery-lightbox-layout>
         <div className={styles.lightboxHeader}>
+          <p className={styles.lightboxLabel}>Gallery</p>
           <p className={styles.counter} role="status">
             {photo && <><span className="sr-only">Photo </span>{index + 1} / {count}</>}
           </p>
-          <button
-            type="button"
-            className={styles.lightboxButton}
-            aria-label="Close preview"
-            onClick={() => dialogRef.current?.close()}
-          >
-            <span aria-hidden="true">×</span>
-          </button>
+          <div className={styles.lightboxTools}>
+            {canFullscreen && (
+              <button type="button" className={styles.lightboxButton}
+                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'} onClick={toggleFullscreen}>
+                <span className={styles.fullscreenIcon} data-fullscreen={isFullscreen} aria-hidden="true" />
+              </button>
+            )}
+            <button type="button" className={styles.lightboxButton} aria-label="Close preview"
+              onClick={() => dialogRef.current?.close()}>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
         </div>
 
         <div className={styles.lightboxBody}>
@@ -84,9 +115,9 @@ export default function GalleryLightbox({ dialogRef, photo, index, count, onMove
             {photo && (
               <img
                 key={photo.id}
-                src={fullPhotoUrl(photo, 1800)}
-                srcSet={`${fullPhotoUrl(photo, 900)} 900w, ${fullPhotoUrl(photo, 1800)} 1800w`}
-                sizes="(max-width: 639px) 100vw, 90vw"
+                src={galleryImage(photo, 1800)}
+                srcSet={gallerySourceSet(photo, [900, 1800])}
+                sizes="(max-width: 639px) 96vw, 88vw"
                 alt={photo.alt}
                 decoding="async"
               />

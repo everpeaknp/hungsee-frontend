@@ -5,7 +5,9 @@ import type { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 
-const nativeScrollKeys = new Set([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', 'Enter'])
+const nativeScrollKeys = new Set([
+  ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', 'Enter',
+])
 
 function cancelInertia(lenis: Lenis | null) {
   if (lenis?.isScrolling !== 'smooth') return

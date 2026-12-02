@@ -1,16 +1,18 @@
 import ArenaEquipment from './ArenaEquipment'
 import ArenaExperience from './ArenaExperience'
 import ArenaFacilities from './ArenaFacilities'
+import ArenaFilm from './ArenaFilm'
 import ArenaHeader from './ArenaHeader'
-import styles from './Arena.module.css'
+import ArenaMotion from './ArenaMotion'
 
 export default function ArenaSections() {
   return (
-    <main id="main-content" className={styles.arena} tabIndex={-1}>
+    <ArenaMotion>
       <ArenaHeader />
       <ArenaFacilities />
+      <ArenaFilm />
       <ArenaEquipment />
       <ArenaExperience />
-    </main>
+    </ArenaMotion>
   )
 }

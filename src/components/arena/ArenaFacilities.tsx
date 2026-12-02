@@ -1,38 +1,38 @@
-/* eslint-disable @next/next/no-img-element -- Render Unsplash crops directly, as on the homepage. */
-import type { CSSProperties } from 'react'
-import ArenaFacilityReveals from './ArenaFacilityReveals'
+/* eslint-disable @next/next/no-img-element -- Use the existing Arena photos directly. */
 import ArenaIntro from './ArenaIntro'
 import { facilities } from '@/data/arena-content'
 import styles from './Arena.module.css'
 
 export default function ArenaFacilities() {
   return (
-    <ArenaFacilityReveals>
-      <ArenaIntro />
+    <section id="equipment" className={styles.facilities} aria-labelledby="facilities-title">
+      <div className={styles.container}>
+        <ArenaIntro />
 
-      <div className={styles.facilityStack} style={{ '--facility-count': facilities.length } as CSSProperties}>
-        {facilities.map(({ id, title, description, photo, layout }, index) => (
-          <article
-            key={id}
-            id={id}
-            className={styles.facility}
-            data-layout={layout}
-            aria-labelledby={`${id}-title`}
-            style={{ '--facility-index': index } as CSSProperties}
-          >
-            <div className={styles.facilityCopy}>
-              <h3 id={`${id}-title`}>{title}</h3>
-              <p className={styles.description}>{description}</p>
-            </div>
-
-            <div className={styles.facilityPhoto} data-facility-photo>
-              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
-            </div>
-          </article>
-        ))}
+        <div className={styles.facilityGrid}>
+          {facilities.map(({ id, title, description, photo }, index) => (
+            <article
+              key={id}
+              id={id}
+              className={styles.facility}
+              data-arena-panel
+              data-panel-index={index}
+              aria-labelledby={`${id}-title`}
+            >
+              <div className={styles.facilitySurface} data-arena-panel-surface>
+                <figure className={styles.facilityPhoto}>
+                  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                </figure>
+                <div className={styles.facilityCopy}>
+                  <span className={styles.facilityIndex} aria-hidden="true">0{index + 1} / 0{facilities.length}</span>
+                  <h3 id={`${id}-title`}>{title}</h3>
+                  <p className={styles.description}>{description}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-
-      <p className={styles.photoCredit}>Illustrative photography from Unsplash</p>
-    </ArenaFacilityReveals>
+    </section>
   )
 }

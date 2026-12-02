@@ -3,8 +3,8 @@ export const arenaHeaderPhoto = 'https://images.unsplash.com/photo-1623874106686
 export const facilities = [
   {
     id: 'aesthetic-environment',
-    title: 'Aesthetic Environment',
-    description: 'Architecturally designed spaces that inspire focus and intensity.',
+    title: 'Training Floor',
+    description: 'An open, carefully designed gym floor with room to move and focus on your training.',
     layout: 'panorama',
     photo: {
       src: 'https://images.unsplash.com/photo-1540496905036-5937c10647cc?w=2000&h=920&fit=crop',
@@ -13,18 +13,18 @@ export const facilities = [
   },
   {
     id: 'standard-equipments',
-    title: 'Standard Equipments',
-    description: 'Fully equipped with premium, industry-leading machinery.',
+    title: 'Strength & Cardio Equipment',
+    description: 'Weight benches and cardio machines for strength work, warm-ups and conditioning.',
     layout: 'image-left',
     photo: {
-      src: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&h=850&fit=crop',
+      src: '/images/arena/equipment.webp',
       alt: 'Weight benches and cardio machines in a gym with tall windows.',
     },
   },
   {
     id: 'recovery-zones',
     title: 'Recovery Zones',
-    description: 'Saunas, ice baths, and dedicated stretching floors.',
+    description: 'Use the sauna, take an ice bath or stretch in the dedicated recovery area after training.',
     layout: 'image-right',
     photo: {
       src: 'https://images.unsplash.com/photo-1759302354553-cf87ceb9135c?w=1200&h=850&fit=crop',
@@ -68,14 +68,19 @@ export const trainingZones = [
   },
 ] as const
 
+export const arenaExperiencePhoto = {
+  src: 'https://images.unsplash.com/photo-1517130038641-a774d04afb3c?w=1800&h=950&fit=crop',
+  alt: 'Participants raise resistance bands together in an indoor fitness class.',
+}
+
 export const equipmentCategories = [
   {
     id: 'free-weights',
     title: 'Free weights',
     description: 'Dumbbells and benches for strength training.',
     photo: {
-      src: 'https://images.unsplash.com/photo-1775993703558-e7afab02b7bd?w=1200&h=900&fit=crop',
-      alt: 'A rack of dumbbells beside benches on a well-lit gym floor.',
+      src: '/images/arena/floor.webp',
+      alt: 'A row of dumbbells facing an open gym floor.',
     },
   },
   {
@@ -100,10 +105,7 @@ export const equipmentCategories = [
     id: 'resistance-bands',
     title: 'Resistance bands',
     description: 'Bands for warm-ups and shoulder and hip stability.',
-    photo: {
-      src: 'https://images.unsplash.com/photo-1517130038641-a774d04afb3c?w=1200&h=900&fit=crop',
-      alt: 'Participants raise resistance bands together in an indoor fitness class.',
-    },
+    photo: arenaExperiencePhoto,
   },
   {
     id: 'kettlebells',
@@ -115,8 +117,3 @@ export const equipmentCategories = [
     },
   },
 ] as const
-
-export const arenaExperiencePhoto = {
-  src: 'https://images.unsplash.com/photo-1517130038641-a774d04afb3c?w=1800&h=950&fit=crop',
-  alt: 'Participants raise resistance bands together in an indoor fitness class.',
-}
