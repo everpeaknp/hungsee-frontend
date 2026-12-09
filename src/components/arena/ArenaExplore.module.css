@@ -21,7 +21,18 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: 46% 46%;
+  object-position: 53% 37%;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .filmMedia { object-position: 50% 48%; }
+}
+
+@media (width >= 64rem) and (min-aspect-ratio: 2/1) {
+  .filmFrame {
+    max-inline-size: calc(var(--arena-view) * 1.9);
+    margin-inline: auto;
+  }
 }
 
 .filmToggle {
@@ -72,6 +83,7 @@
 }
 
 .experienceImage {
+  position: relative;
   overflow: clip;
   background: #cbd2dc;
 }
@@ -87,7 +99,7 @@
 .experienceGroup {
   grid-area: 2 / 1;
   aspect-ratio: 1.7;
-  --photo-focus: 50% 38%;
+  --photo-focus: 56% 49%;
   clip-path: inset(0 0 calc(15% * var(--experience-mask, 0)));
 }
 
@@ -98,7 +110,7 @@
   border-inline-start: 5px solid var(--arena-paper);
   z-index: 1;
   aspect-ratio: 1 / 1.08;
-  --photo-focus: 78% 58%;
+  --photo-focus: center 64%;
   clip-path: inset(0 calc(26% * var(--experience-mask, 0)) 0 0);
 }
 
@@ -125,18 +137,7 @@
   color: #24447a;
 }
 
-.photoCredit {
-  grid-column: 1 / -1;
-  max-inline-size: 35ch;
-  color: var(--arena-dark-copy);
-  font-size: .8125rem;
-}
-
 @media (width < 48rem) {
-  .filmMedia {
-    object-position: 34% 46%;
-  }
-
   .experienceTitle {
     font-size: clamp(2.55rem, 10vw, 5rem);
   }

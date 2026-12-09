@@ -1,10 +1,12 @@
-import ClassPhotography from './ClassPhotography'
+import Link from 'next/link'
+import { sections } from '@/data/navigation'
+import ClassProgramMedia from './ClassProgramMedia'
 import { trainingPrograms } from './classes-content'
 import styles from './Classes.module.css'
 
 export default function SignaturePrograms({ onSelectCategory }: { onSelectCategory: (category: string) => void }) {
   return (
-    <section className={styles.programs} aria-labelledby="signature-programs">
+    <section data-nav-theme="dark" className={styles.programs} aria-labelledby="signature-programs">
       <div className={styles.container}>
         <header className={styles.sectionHeading}>
           <h2 className={styles.sectionTitle} id="signature-programs">Signature<br /> programs.</h2>
@@ -15,16 +17,14 @@ export default function SignaturePrograms({ onSelectCategory }: { onSelectCatego
             <li key={program.id} className={styles.program} data-program={program.id}>
               <div className={styles.programPhoto} data-classes-photo>
                 <div className={styles.photoLayer} data-classes-parallax>
-                  <ClassPhotography photo={'featurePhoto' in program ? program.featurePhoto : program.photo}
-                    sizes="(max-width: 50rem) 100vw, 52vw" />
+                  <ClassProgramMedia program={program} sizes="(width < 38rem) 90vw, 40vw" />
                 </div>
               </div>
               <div className={styles.programCopy}>
                 <p className={styles.eyebrow}>{program.category}</p>
                 <h3>{program.title}</h3>
                 <p>{program.description}</p>
-                <a href="#class-timetable" aria-label={`Find ${program.category.toLowerCase()} sessions for ${program.title}`}
-                  onClick={() => onSelectCategory(program.category)}>Find sessions <span aria-hidden="true">↗</span></a>
+                <Link href={`#${sections.timetable}`} onNavigate={() => onSelectCategory(program.timetableCategory ?? 'All')}>View timetable <span aria-hidden="true">↗</span></Link>
               </div>
             </li>
           ))}

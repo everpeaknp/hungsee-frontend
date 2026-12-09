@@ -1,10 +1,21 @@
 import HomeContent from '@/components/home/HomeContent'
-import IntroAnimation from '@/components/home/IntroAnimation'
+import SmoothScrollProvider from '@/providers/SmoothScrollProvider'
+import { gymStructuredData, marketingMetadata } from '@/data/site-metadata'
+
+export const metadata = marketingMetadata('/')
 
 export default function HomePage() {
+  const gym = gymStructuredData()
   return (
-    <IntroAnimation>
+    <>
+      <SmoothScrollProvider />
+      {gym && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(gym).replace(/</g, '\\u003c') }}
+        />
+      )}
       <HomeContent />
-    </IntroAnimation>
+    </>
   )
 }

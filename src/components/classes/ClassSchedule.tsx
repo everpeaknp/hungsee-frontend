@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { publicBookingPath, sections } from '@/data/navigation'
 import { CLASSES, PROGRAMS, TRAINERS } from '@/data/mock-data'
 import SignaturePrograms from './SignaturePrograms'
 import TrainingDiscovery from './TrainingDiscovery'
@@ -31,7 +32,7 @@ export default function ClassSchedule({ keepLoginFlag }: { keepLoginFlag: boolea
   return (
     <>
       <TrainingDiscovery onSelectCategory={discoverCategory} />
-      <section id="class-timetable" className={styles.timetable} aria-labelledby="timetable-heading" tabIndex={-1}>
+      <section id={sections.timetable} data-nav-theme="light" className={styles.timetable} aria-labelledby="timetable-heading" tabIndex={-1}>
         <div className={styles.container}>
           <header className={styles.sectionHeading}>
             <h2 className={styles.sectionTitle} id="timetable-heading">Class timetable.</h2>
@@ -89,7 +90,7 @@ export default function ClassSchedule({ keepLoginFlag }: { keepLoginFlag: boolea
                         <span className={styles.intensity}><span className="sr-only">Intensity </span>{session.intensity}</span>
                         {session.slots > 0 ? (
                           <Link className={styles.bookLink}
-                            href={`/book/${session.id}${keepLoginFlag ? '?loggedIn=true' : ''}`}
+                            href={{ pathname: publicBookingPath(session.id), query: keepLoginFlag ? { loggedIn: 'true' } : undefined }}
                             aria-label={`Book ${session.name} at ${session.time} on ${session.date}`}>
                             Book <span aria-hidden="true">↗</span>
                           </Link>

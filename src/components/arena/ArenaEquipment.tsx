@@ -1,6 +1,6 @@
 'use client'
 
-/* eslint-disable @next/next/no-img-element -- Preserve the existing Arena photography. */
+import Image from 'next/image'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -11,6 +11,7 @@ import styles from './ArenaEquipment.module.css'
 
 const desktopExhibition = `${arenaDesktopMotion} and (pointer: fine), ${arenaDesktopMotion} and (pointer: none)`
 const lastIndex = equipmentCategories.length - 1
+const initialImageSizes = '(width < 40rem) 86vw, min(82vw, 92rem)'
 
 function panelStep(track: HTMLOListElement) {
   const [first, second] = Array.from(track.children)
@@ -24,39 +25,65 @@ function formatIndex(index: number) {
 
 export default function ArenaEquipment() {
   const [active, setActive] = useState(0)
+  const [imageSizes, setImageSizes] = useState(initialImageSizes)
+  const activeRef = useRef(0)
+  const progressRef = useRef<HTMLSpanElement>(null)
+  const nativeGeometry = useRef({ travel: 0, step: 0 })
   const sectionRef = useRef<HTMLElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLOListElement>(null)
+
+  function updateActive(index: number) {
+    if (activeRef.current === index) return
+    activeRef.current = index
+    setActive(index)
+  }
 
   useLayoutEffect(() => {
     const section = sectionRef.current
     const viewport = viewportRef.current
     const track = trackRef.current
-    if (!section || !viewport || !track) return
+    const progress = progressRef.current
+    if (!section || !viewport || !track || !progress) return
+
+    const measureNative = () => {
+      if (section.hasAttribute('data-equipment-motion')) return
+      nativeGeometry.current = {
+        travel: Math.max(0, viewport.scrollWidth - viewport.clientWidth),
+        step: panelStep(track),
+      }
+    }
+
+    const image = track.querySelector('img')
+    const observer = new ResizeObserver(() => {
+      measureNative()
+      // offsetWidth includes the pinned image's overscan and excludes GSAP transforms.
+      if (image?.offsetWidth) setImageSizes(`${image.offsetWidth}px`)
+    })
+    observer.observe(viewport)
+    observer.observe(track)
+    if (image) observer.observe(image)
+    measureNative()
 
     gsap.registerPlugin(ScrollTrigger)
     const media = gsap.matchMedia(section)
     media.add(desktopExhibition, () => {
       section.setAttribute('data-equipment-motion', '')
-      section.style.removeProperty('--native-progress')
+      progress.style.removeProperty('transform')
       viewport.scrollLeft = 0
       let travel = 0
       let step = 0
-      let refreshFrame: number | undefined
+      let top = 68
+      const showProgress = gsap.quickSetter(progress, 'scaleX')
 
       function measure() {
         if (!section || !track || !viewport) return
-        travel = Math.max(0, track.scrollWidth - viewport.clientWidth)
+        const nextTravel = Math.max(0, track.scrollWidth - viewport.clientWidth)
         step = panelStep(track)
+        top = navbarHeight(section)
+        if (travel === nextTravel) return
+        travel = nextTravel
         section.style.setProperty('--equipment-travel', `${travel}px`)
-      }
-
-      function refresh() {
-        if (refreshFrame !== undefined) return
-        refreshFrame = window.requestAnimationFrame(() => {
-          refreshFrame = undefined
-          ScrollTrigger.refresh()
-        })
       }
 
       measure()
@@ -67,14 +94,14 @@ export default function ArenaEquipment() {
         ease: 'none',
         scrollTrigger: {
           trigger: section,
-          start: () => `top top+=${navbarHeight(section)}`,
+          start: () => `top top+=${top}`,
           end: () => `+=${travel}`,
           scrub: true,
           invalidateOnRefresh: true,
           onUpdate: trigger => {
             const offset = trigger.progress * travel
-            setActive(step ? Math.min(lastIndex, Math.round(offset / step)) : 0)
-            section.style.setProperty('--equipment-progress', String(trigger.progress))
+            updateActive(step ? Math.min(lastIndex, Math.round(offset / step)) : 0)
+            showProgress(trigger.progress)
           },
         },
       })
@@ -83,7 +110,7 @@ export default function ArenaEquipment() {
         scrollTrigger: {
           trigger: section,
           start: 'top 86%',
-          end: () => `top top+=${navbarHeight(section)}`,
+          end: () => `top top+=${top}`,
           scrub: true,
         },
       })
@@ -117,25 +144,20 @@ export default function ArenaEquipment() {
         }
       })
 
-      const observer = new ResizeObserver(refresh)
-      observer.observe(viewport)
-      observer.observe(track)
-      track.addEventListener('load', refresh, true)
-      refresh()
-
       return () => {
-        observer.disconnect()
-        track.removeEventListener('load', refresh, true)
         ScrollTrigger.removeEventListener('refreshInit', measure)
-        if (refreshFrame !== undefined) window.cancelAnimationFrame(refreshFrame)
         section.removeAttribute('data-equipment-motion')
         section.style.removeProperty('--equipment-travel')
-        section.style.removeProperty('--equipment-progress')
-        setActive(0)
+        progress.style.removeProperty('transform')
+        updateActive(0)
+        measureNative()
       }
     })
 
-    return () => media.revert()
+    return () => {
+      media.revert()
+      observer.disconnect()
+    }
   }, [])
 
   useEffect(() => {
@@ -153,29 +175,29 @@ export default function ArenaEquipment() {
   function updateNativeProgress() {
     const section = sectionRef.current
     const viewport = viewportRef.current
-    const track = trackRef.current
-    if (!section || !viewport || !track || section.hasAttribute('data-equipment-motion')) return
-    const step = panelStep(track)
-    const travel = viewport.scrollWidth - viewport.clientWidth
-    const index = step ? Math.round(viewport.scrollLeft / step) : 0
-    const atEnd = travel > 0 && viewport.scrollLeft >= travel - 1
-    setActive(atEnd ? lastIndex : Math.min(lastIndex, index))
-    section.style.setProperty('--native-progress', String(travel > 0 ? Math.min(1, viewport.scrollLeft / travel) : 0))
+    if (!section || !viewport || section.hasAttribute('data-equipment-motion')) return
+    const { step, travel } = nativeGeometry.current
+    const offset = viewport.scrollLeft
+    const index = step ? Math.round(offset / step) : 0
+    const atEnd = travel > 0 && offset >= travel - 1
+    updateActive(atEnd ? lastIndex : Math.min(lastIndex, index))
+    if (progressRef.current) {
+      progressRef.current.style.transform = `scaleX(${travel > 0 ? Math.min(1, offset / travel) : 0})`
+    }
   }
 
   function moveNative(direction: number) {
     const viewport = viewportRef.current
-    const track = trackRef.current
-    if (!viewport || !track) return
+    if (!viewport) return
     const next = Math.max(0, Math.min(lastIndex, active + direction))
     viewport.scrollTo({
-      left: next * panelStep(track),
+      left: next * nativeGeometry.current.step,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
 
   return (
-    <section ref={sectionRef} className={styles.equipment} aria-labelledby="arena-equipment" data-arena-equipment>
+    <section ref={sectionRef} data-nav-theme="light" className={styles.equipment} aria-labelledby="arena-equipment" data-arena-equipment>
       <div className={styles.stage} data-equipment-stage>
         <header className={`${arena.container} ${styles.header}`}>
           <div>
@@ -189,7 +211,7 @@ export default function ArenaEquipment() {
               {formatIndex(active)} <span aria-hidden="true">/</span> {formatIndex(lastIndex)}
             </span>
             <span className={styles.progress} aria-hidden="true">
-              <span />
+              <span ref={progressRef} />
             </span>
             <div className={styles.controls}>
               <button type="button" aria-label="Previous equipment" disabled={active === 0} onClick={() => moveNative(-1)}>‹</button>
@@ -209,7 +231,7 @@ export default function ArenaEquipment() {
             {equipmentCategories.map(({ id, title, description, photo }, index) => (
               <li className={styles.panel} key={id} data-equipment-panel data-equipment={id}>
                 <figure className={styles.photo}>
-                  <img src={photo.src} alt={photo.alt} loading={index < 2 ? 'eager' : 'lazy'} fetchPriority="low" decoding="async" />
+                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={imageSizes} fetchPriority="low" />
                 </figure>
                 <div className={styles.caption} data-equipment-caption>
                   <span className={styles.index} aria-hidden="true">{formatIndex(index)}</span>

@@ -1,54 +1,70 @@
-import { arenaExperiencePhoto, equipmentCategories, trainingZones } from '@/data/arena-content'
-import { PROGRAMS } from '@/data/mock-data'
+import { gymPhoto, trainingClip, type TrainingFilm } from '@/data/gym-media'
 
-const programEditorial = {
-  powerlifting: {
-    photo: trainingZones[0].photo,
-    featurePhoto: { src: '/images/arena/strength.webp', alt: 'An athlete sets up for a barbell deadlift.' },
-    summary: 'Build strength through controlled barbell work.',
-    description: 'Work on the squat, bench press and deadlift with an emphasis on repeatable technique.',
-  },
-  'hiit-blast': {
-    photo: trainingZones[1].photo,
-    featurePhoto: {
-      src: 'https://images.unsplash.com/photo-1758875569118-ca98d110a1fa',
-      alt: 'An athlete trains with battle ropes.',
-    },
-    summary: 'Push your conditioning with fast-paced intervals.',
-    description: 'Alternate hard efforts with short recovery periods to build endurance under fatigue.',
-  },
-  'vinyasa-yoga': {
-    photo: trainingZones[2].photo,
-    featurePhoto: {
-      src: 'https://images.unsplash.com/photo-1518611012118-696072aa579a',
-      alt: 'Participants balance on the mats during a group exercise session.',
-    },
-    summary: 'Link breath and movement in a flowing practice.',
-    description: 'Move through connected poses to work on balance, mobility and flexibility.',
-  },
-  'muay-thai': {
-    photo: { src: PROGRAMS[3].image, alt: 'A pair of boxing gloves in a dim training space.' },
-    summary: 'Practice striking, footwork and timing.',
-    description: 'Develop the basics of Muay Thai through stance, strikes and footwork drills.',
-  },
-} satisfies Record<string, {
-  photo: ClassPhoto
-  featurePhoto?: ClassPhoto
+export type TrainingProgram = {
+  id: string
+  category: string
+  title: string
   summary: string
   description: string
-}>
-
-export type ClassPhoto = { src: string; alt: string }
-
-export const trainingPrograms = PROGRAMS.map(program => ({
-  ...program,
-  ...programEditorial[program.id as keyof typeof programEditorial],
-}))
-
-export const openingPhoto = equipmentCategories.find(category => category.id === 'kettlebells')!.photo
-export const openingAlternate = {
-  src: 'https://images.unsplash.com/photo-1758875568628-12fc3376f433',
-  alt: '',
+  photo: { src: string; alt: string; position: string }
+  film?: TrainingFilm
+  timetableCategory?: string
 }
 
-export { arenaExperiencePhoto as groupPhoto }
+export const trainingPrograms: readonly TrainingProgram[] = [
+  {
+    id: 'barbell-training',
+    category: 'Strength',
+    title: 'Barbell Training',
+    photo: {
+      src: gymPhoto('barbell-deadlift-training-landscape-01'),
+      alt: 'An athlete sets up for a deadlift beside the Monster Gym mural.',
+      position: '55% 55%',
+    },
+    film: trainingClip('barbell-deadlift-training'),
+    summary: 'Build strength through controlled barbell work.',
+    description: 'Use a repeatable setup and controlled reps as you build confidence with the barbell.',
+    timetableCategory: 'Strength',
+  },
+  {
+    id: 'group-conditioning',
+    category: 'Cardio',
+    title: 'Group Conditioning',
+    photo: {
+      src: gymPhoto('group-cardio-squat-hold-landscape-01'),
+      alt: 'A group holds a squat with hands behind their heads.',
+      position: '56% 49%',
+    },
+    film: trainingClip('group-jumping-jacks-training'),
+    summary: 'Build stamina through full-body movement.',
+    description: 'Work through movements such as jumping jacks and bodyweight squats, with room to adjust your effort.',
+    timetableCategory: 'Cardio',
+  },
+  {
+    id: 'mat-mobility',
+    category: 'Flexibility',
+    title: 'Mat Mobility',
+    photo: {
+      src: gymPhoto('group-mat-stretching-landscape-01'),
+      alt: 'Participants reach forward on exercise mats spread across the turf.',
+      position: '47% 58%',
+    },
+    summary: 'Move through stretches and controlled mat work.',
+    description: 'Use your own range of motion as you work through seated stretches, reaches and supported holds.',
+  },
+  {
+    id: 'boxing-drills',
+    category: 'Combat',
+    title: 'Boxing Drills',
+    photo: {
+      src: gymPhoto('heavy-bag-boxing-portrait-01'),
+      alt: 'An athlete wearing boxing gloves punches a heavy bag.',
+      position: '49% 35%',
+    },
+    film: trainingClip('boxing-padwork-training'),
+    summary: 'Work on stance, footwork and punch timing.',
+    description: 'Use the bag or pads to practice accurate punches, reset your stance and find a steady rhythm.',
+  },
+]
+
+export const groupFilm = trainingClip('group-step-training')

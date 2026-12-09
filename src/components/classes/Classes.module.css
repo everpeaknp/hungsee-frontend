@@ -47,9 +47,9 @@
   text-transform: uppercase;
 }
 
-.sectionTitle, .heroTitle {
+.sectionTitle {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -.025em;
   text-transform: uppercase;
 }
@@ -76,54 +76,6 @@
   line-height: 1.6;
 }
 
-.opening {
-  padding-block: max(6.4rem, 10svh) clamp(1.35rem, 3.4svh, 2.5rem);
-  color: var(--white);
-}
-
-.openingGrid {
-  display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-  gap: clamp(1.25rem, 3.6vw, 4.25rem);
-  min-height: clamp(22rem, 51svh, 43rem);
-}
-
-.openingCopy {
-  align-self: center;
-  padding-block: .65rem;
-}
-
-.openingCopy .eyebrow {
-  margin-bottom: clamp(.8rem, 2.2svh, 1.4rem);
-  color: var(--yellow);
-}
-
-.openingCopy .eyebrow span { margin-inline: .3em; color: var(--light-secondary); }
-
-.heroTitle {
-  font-size: clamp(3.55rem, min(7.8vw, 10.7svh), 8.25rem);
-  line-height: .92;
-}
-
-.heroTitle > span {
-  display: block;
-  overflow: hidden;
-  margin-top: -.035em;
-  padding-block: .04em .07em;
-}
-
-.heroTitle > span > span { display: block; }
-
-.heroTitle > span:last-child { color: var(--yellow); }
-
-.openingIntro {
-  margin-block: clamp(.75rem, 2.15svh, 1.6rem) clamp(1rem, 2.8svh, 1.8rem);
-  max-width: 36ch;
-  color: var(--light-secondary);
-  font-size: clamp(.95rem, 1.25vw, 1.175rem);
-  line-height: 1.55;
-}
-
 .primaryLink {
   display: inline-flex;
   min-height: 3.1rem;
@@ -135,15 +87,14 @@
   color: var(--navy);
   font-size: .79rem;
   font-weight: 750;
+  letter-spacing: .035em;
+  text-transform: uppercase;
 }
 
-.primaryLink:hover { background: var(--white); }
-
-.opening .primaryLink:focus-visible { outline-color: var(--yellow); }
+.primaryLink:hover { background: var(--navy); color: var(--white); }
 
 .primaryLink span { font-size: 1.15rem; }
 
-.openingPhoto,
 .panelPhoto,
 .programPhoto,
 .experiencePhoto {
@@ -152,18 +103,10 @@
   background: #353e4e;
 }
 
-.photoLayer,
-.openingAlternate {
+.photoLayer {
   position: absolute;
   inset: 0;
 }
-
-.openingAlternate {
-  visibility: hidden;
-  background: #353e4e;
-}
-
-.openingAlternate .photoImage { object-position: 53% 20%; }
 
 .photoImage {
   position: absolute;
@@ -172,8 +115,6 @@
   height: 100%;
   object-fit: cover;
 }
-
-.openingPhoto > .photoImage { object-position: 43% 46%; }
 
 .discovery, .guide { background: var(--neutral); }
 
@@ -209,10 +150,10 @@
 
 .panel[data-active='true'] .photoImage { filter: saturate(.92); }
 
-.panel[data-program='powerlifting'] { --panel-position: 50% 48%; }
-.panel[data-program='hiit-blast'] { --panel-position: 49% 39%; }
-.panel[data-program='vinyasa-yoga'] { --panel-position: 50% 46%; }
-.panel[data-program='muay-thai'] { --panel-position: 47% 45%; }
+.panel[data-program='barbell-training'] { --panel-position: 48% 57%; }
+.panel[data-program='group-conditioning'] { --panel-position: 50% 47%; }
+.panel[data-program='mat-mobility'] { --panel-position: 47% 58%; }
+.panel[data-program='boxing-drills'] { --panel-position: 47% 50%; }
 
 .panelCaption {
   grid-area: 2 / 1 / 3 / 2;
@@ -276,7 +217,7 @@
 .programCopy h3,
 .sessionName h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.06;
 }
 
@@ -345,7 +286,6 @@
 .page .dates button:focus-visible { outline-offset: -5px; }
 
 .dates button span:first-child {
-  font-family: var(--font-display);
   font-size: clamp(1.25rem, 2vw, 1.7rem);
   font-weight: 650;
   text-transform: uppercase;
@@ -477,11 +417,12 @@
 .program:nth-child(4) { grid-column: 6 / -1; margin-top: clamp(1.5rem, 4vw, 4.5rem); }
 
 .programPhoto { aspect-ratio: var(--program-ratio, 1.55); }
-.program[data-program='hiit-blast'] { --program-ratio: 1.25; }
-.program[data-program='vinyasa-yoga'] { --program-ratio: 1.48; }
-.program[data-program='muay-thai'] { --program-ratio: 1.85; }
+.program[data-program='group-conditioning'] { --program-ratio: 1.25; }
+.program[data-program='mat-mobility'] { --program-ratio: 1.48; }
+.program[data-program='boxing-drills'] { --program-ratio: 1.85; }
 .programPhoto .photoImage { object-position: 50% var(--program-focus, 48%); }
-.program[data-program='muay-thai'] { --program-focus: 43%; }
+.program[data-program='barbell-training'] { --program-focus: 59%; }
+.program[data-program='mat-mobility'] { --program-focus: 58%; }
 
 .programCopy {
   display: grid;
@@ -527,7 +468,6 @@
 .steps li { padding: 0 0 1.15rem .45rem; }
 .steps li + li { padding-top: 1.15rem; border-top: 1px solid var(--rule); }
 .steps li::marker { color: var(--ink-secondary); font-size: .83rem; font-weight: 700; }
-.steps h3 { font-weight: 750; }
 
 .steps p, .faq p {
   max-width: 54ch;
@@ -583,13 +523,6 @@
 }
 
 @media (width < 50rem) {
-  .opening { padding-block: 6.55rem 1.5rem; }
-  .openingGrid { grid-template-columns: 1fr; gap: 1.35rem; }
-  .openingCopy { padding-block: 0; }
-  .heroTitle { font-size: clamp(4.55rem, 12vw, 7rem); }
-  .openingPhoto { aspect-ratio: 1.35; max-height: 28rem; }
-  .openingPhoto > .photoImage { object-position: 39% 46%; }
-  .openingAlternate { display: none; }
   .sectionHeading { grid-template-columns: 1fr; }
 
   .panels {
@@ -636,21 +569,7 @@
   .experienceCopy > p:last-child { max-width: 42ch; }
 }
 
-@media (42rem <= width < 50rem) {
-  .openingGrid {
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    min-height: 24rem;
-  }
-
-  .heroTitle { font-size: clamp(3.6rem, 8.25vw, 4.4rem); }
-  .openingPhoto { aspect-ratio: auto; max-height: none; }
-  .openingPhoto > .photoImage { object-position: 29% 46%; }
-}
-
 @media (width < 38rem) {
-  .openingPhoto { margin-inline: calc(-1 * var(--gutter)); }
-  .opening { padding-bottom: 0; }
-  .heroTitle { font-size: clamp(3.85rem, 15vw, 5.6rem); }
   .sectionTitle { font-size: clamp(2.9rem, 11vw, 4.1rem); }
   .dates button { min-height: 3.8rem; }
   .dates button span:last-child { font-size: .68rem; }
@@ -668,8 +587,4 @@
   .bookLink { min-width: 3.65rem; padding-inline: .36rem; font-size: .75rem; }
   .programGrid { grid-template-columns: 1fr; row-gap: 1.8rem; }
   .programGrid .program { grid-column: auto; margin-top: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .openingAlternate { display: none; }
 }

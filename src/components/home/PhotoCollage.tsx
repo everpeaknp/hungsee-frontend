@@ -1,19 +1,29 @@
-
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { type CSSProperties, useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './PhotoCollage.module.css'
 
-const anchorIndex = 7
-const portraitMobile = '(max-width: 767px) and (orientation: portrait)'
+const compactLayout = '(max-width: 1023px)'
+
+type Frame = readonly [
+  left: number,
+  top: number,
+  width: number,
+  ratio: string,
+  focus: string,
+]
 
 type PhotoCollageProps = {
   photos: readonly {
     src: string
+    anchor?: boolean
     grayscale?: boolean
+    desktop: Frame
+    portrait?: Frame
+    landscape?: Frame
   }[]
   heading: {
     id: string
@@ -22,183 +32,135 @@ type PhotoCollageProps = {
   }
 }
 
-function distanceFromCenter(index: number, columns: number) {
-  const column = index % columns - anchorIndex % columns
-  const row =
-    Math.floor(index / columns) -
-    Math.floor(anchorIndex / columns)
+// Mirror the field bounds, including its height cap and the anchor's animated opening scale.
+const desktopField = 'min(102vw, 120rem, calc((100svh - 80px - 2 * clamp(.75rem, 2svh, 1.25rem)) / .52))'
+const portraitField = 'min(101vw, 29rem, calc((100svh - 2 * clamp(.75rem, 2svh, 1.25rem)) / 1.62))'
+const landscapeField = 'min(101vw, calc((100svh - 2 * clamp(.75rem, 2svh, 1.25rem)) / .38))'
 
-  return column ** 2 + row ** 2
+function collageSizes(src: string, desktop: Frame, portrait = desktop, landscape = desktop, anchor = false) {
+  const imageRatio = src.includes('-portrait-') ? 2 / 3 : 3 / 2
+  function slot(frame: Frame, field: string, openingScale: number) {
+    const [width, height] = frame[3].split('/').map(Number)
+    const fraction = frame[2] / 100 * Math.max(1, imageRatio * height / width)
+    return `calc(${Number((fraction * (anchor ? openingScale : 1)).toFixed(4))} * ${field})`
+  }
+
+  return `${compactLayout} and (orientation: landscape) ${slot(landscape, landscapeField, 1.16)}, ${compactLayout} ${slot(portrait, portraitField, 1.28)}, ${slot(desktop, desktopField, 1.95)}`
 }
 
-export default function PhotoCollage({
-  photos,
-  heading,
-}: PhotoCollageProps) {
+function frameVariables(layout: string, [left, top, width, ratio, focus]: Frame) {
+  return {
+    [`--${layout}-left`]: left,
+    [`--${layout}-top`]: top,
+    [`--${layout}-width`]: width,
+    [`--${layout}-ratio`]: ratio,
+    [`--${layout}-focus`]: focus,
+  }
+}
+
+export default function PhotoCollage({ photos, heading }: PhotoCollageProps) {
   const trackRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
-  const fieldRef = useRef<HTMLDivElement>(null)
+  const anchorRef = useRef<HTMLDivElement>(null)
   const openingRef = useRef<HTMLSpanElement>(null)
   const closingRef = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
     const track = trackRef.current
     const stage = stageRef.current
-    const field = fieldRef.current
+    const anchor = anchorRef.current
     const opening = openingRef.current
     const closing = closingRef.current
-
-    if (!track || !stage || !field || !opening || !closing)
-      return
-
-    const tiles = Array.from(
-      field.querySelectorAll<HTMLElement>(
-        '[data-collage-tile]'
-      )
-    )
-
-    const anchor = tiles[anchorIndex]
-
-    if (!anchor) return
+    if (!track || !stage || !anchor || !opening || !closing) return
 
     gsap.registerPlugin(ScrollTrigger)
-
-    const media = gsap.matchMedia()
+    const media = gsap.matchMedia(track)
 
     media.add(
-      {
-        motion: '(prefers-reduced-motion: no-preference)',
-        portraitMobile,
-      },
+      { motion: '(prefers-reduced-motion: no-preference)', compact: compactLayout },
       ({ conditions }) => {
         if (!conditions?.motion) return
 
-        const columns = conditions.portraitMobile ? 3 : 5
-        const surrounding = tiles
-          .map((tile, index) => ({
-            tile,
-            index,
-            distance: distanceFromCenter(index, columns),
-          }))
-          .filter(({ index }) => index !== anchorIndex)
-          .sort((a, b) => a.distance - b.distance)
+        const selector = conditions.compact
+          ? '[data-collage-tile][data-compact][data-anchor="false"]'
+          : '[data-collage-tile][data-anchor="false"]'
+        const surrounding = stage.querySelectorAll<HTMLElement>(selector)
+        const reveal = conditions.compact
+          ? { start: 0.13, window: 0.65, duration: 0.24 }
+          : { start: 0.15, window: 0.67, duration: 0.19 }
 
         track.setAttribute('data-scroll-motion', '')
-
-        const timeline = gsap.timeline({
-          paused: true,
-        })
-
-        // Opening text transition
+        const timeline = gsap.timeline({ paused: true })
         timeline
-          .fromTo(
-            opening,
-            {
-              opacity: 1,
-              yPercent: 0,
-            },
-            {
-              opacity: 0,
-              yPercent: -30,
-              duration: 0.14,
-              ease: 'sine.inOut',
-            },
-            0.08
-          )
+          .to(anchor, {
+            '--opening-progress': 1,
+            duration: conditions.compact ? 0.68 : 0.75,
+            ease: 'power2.out',
+          }, 0)
+          .to(opening, {
+            opacity: 0,
+            yPercent: -85,
+            duration: 0.13,
+            ease: 'sine.inOut',
+          }, 0.08)
+          .fromTo(closing, { opacity: 0, yPercent: 85 }, {
+            opacity: 1,
+            yPercent: 0,
+            duration: 0.14,
+            ease: 'sine.inOut',
+          }, 0.11)
 
-          // Closing text transition
-          .fromTo(
-            closing,
-            {
-              opacity: 0,
-              yPercent: 30,
-            },
-            {
-              opacity: 1,
-              yPercent: 0,
-              duration: 0.15,
-              ease: 'sine.inOut',
-            },
-            0.12
-          )
-
-          // Scale down the central photograph
-          .fromTo(
-            anchor,
-            {
-              scale: () =>
-                Math.min(
-                  field.clientWidth < 640 ? 3.4 : 2.6,
-                  (0.9 * stage.clientWidth) / anchor.offsetWidth,
-                  (0.84 * stage.clientHeight) /
-                    anchor.offsetHeight
-                ),
-            },
-            {
-              scale: 1,
-              duration: 0.54,
-              ease: 'power2.inOut',
-            },
-            0.28
-          )
-
-        // Reveal surrounding photographs
-        const firstReveal = 0.38
-        const lastReveal = 0.78
-
-        const stagger =
-          (lastReveal - firstReveal) /
-          Math.max(1, surrounding.length - 1)
-
-        for (const [step, { tile }] of surrounding.entries()) {
-          timeline.fromTo(
-            tile,
-            {
-              scale: 0.24,
-              opacity: 0,
-            },
-            {
-              scale: 1,
-              opacity: 1,
-              duration: 0.22,
-              ease: 'sine.inOut',
-            },
-            firstReveal + step * stagger
-          )
+        if (surrounding.length) {
+          timeline.to(surrounding, {
+            opacity: 1,
+            scale: 1,
+            duration: reveal.duration,
+            stagger: { amount: reveal.window },
+            ease: 'sine.out',
+          }, reveal.start)
         }
 
-        // Synchronize animation with sticky positioning
+        const entryLead = () => Math.min(72, stage.offsetHeight * 0.14)
+        const stickyInset = () => parseFloat(getComputedStyle(stage).top)
+        const pinTravel = () => track.offsetHeight - stage.offsetHeight
+
         const trigger = ScrollTrigger.create({
+          id: 'training-collage',
           trigger: track,
-          start: () =>
-            `top ${getComputedStyle(stage).top}`,
-          end: 'bottom bottom',
+          start: () => `top ${stickyInset() + entryLead()}px`,
+          // Leave the completed collage on screen briefly before CSS sticky releases.
+          end: () => `+=${entryLead() + pinTravel() * 0.85}`,
           animation: timeline,
-          scrub: 0.75,
-          invalidateOnRefresh: true,
+          scrub: true,
         })
 
-        // Recalculate when the layout changes
-        let refreshFrame = 0
-
+        const measure = () => [
+          Math.round(track.getBoundingClientRect().top + window.scrollY),
+          track.offsetHeight,
+          stage.offsetWidth,
+          stage.offsetHeight,
+        ].join(':')
+        let geometry = measure()
+        let refreshFrame: number | undefined
         const observer = new ResizeObserver(() => {
-          cancelAnimationFrame(refreshFrame)
-
+          if (refreshFrame !== undefined) return
           refreshFrame = requestAnimationFrame(() => {
+            refreshFrame = undefined
+            const next = measure()
+            if (next === geometry) return
+            geometry = next
             trigger.refresh()
           })
         })
 
         observer.observe(track)
         observer.observe(stage)
-
-        const page = track.parentElement?.parentElement
-
-        if (page) observer.observe(page)
+        const main = track.closest('main')
+        if (main) observer.observe(main)
 
         return () => {
-          cancelAnimationFrame(refreshFrame)
           observer.disconnect()
+          if (refreshFrame !== undefined) cancelAnimationFrame(refreshFrame)
           track.removeAttribute('data-scroll-motion')
         }
       }
@@ -208,49 +170,40 @@ export default function PhotoCollage({
   }, [photos])
 
   return (
-    <div ref={trackRef} className={styles.track}>
+    <div ref={trackRef} data-nav-theme="light" className={styles.track}>
       <div ref={stageRef} className={styles.stage}>
-        <div ref={fieldRef} className={styles.field}>
-          {photos.map(({ src, grayscale }, index) => (
+        <div className={styles.field}>
+          {photos.map(({ src, anchor, grayscale, desktop, portrait, landscape }) => (
             <div
               key={src}
+              ref={anchor ? anchorRef : undefined}
               className={styles.tile}
               data-collage-tile
-              data-anchor={index === anchorIndex}
+              data-anchor={Boolean(anchor)}
+              data-compact={portrait && landscape ? '' : undefined}
               data-grayscale={grayscale}
+              style={{
+                ...frameVariables('desktop', desktop),
+                ...(portrait && frameVariables('portrait', portrait)),
+                ...(landscape && frameVariables('landscape', landscape)),
+              } as CSSProperties}
             >
               <Image
                 src={src}
                 alt=""
                 fill
-                sizes={
-                  index === anchorIndex
-                    ? `${portraitMobile} 90vw, 75vw`
-                    : `${portraitMobile} 30vw, (max-width: 767px) 18vw, 16vw`
-                }
-                unoptimized={!src.startsWith('/')}
+                sizes={collageSizes(src, desktop, portrait, landscape, anchor)}
               />
 
-              {index === anchorIndex && (
+              {anchor && (
                 <h2
                   id={heading.id}
                   className={styles.heading}
                   aria-label={`${heading.opening} ${heading.closing}`}
                 >
-                  <span
-                    className={styles.headingMask}
-                    aria-hidden="true"
-                  >
-                    <span
-                      ref={openingRef}
-                      data-collage-opening
-                    >
-                      {heading.opening}
-                    </span>
-
-                    <span ref={closingRef}>
-                      {heading.closing}
-                    </span>
+                  <span className={styles.headingMask} aria-hidden="true">
+                    <span ref={openingRef} data-collage-opening>{heading.opening}</span>
+                    <span ref={closingRef} data-collage-closing>{heading.closing}</span>
                   </span>
                 </h2>
               )}

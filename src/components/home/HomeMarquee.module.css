@@ -13,3 +13,7 @@
 .marquee:hover .track {
   animation-play-state: paused !important;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

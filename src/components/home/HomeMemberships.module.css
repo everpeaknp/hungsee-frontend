@@ -1,0 +1,98 @@
+.tabs {
+  display: none;
+}
+
+@media (width < 64rem) {
+  .section {
+    padding-block: clamp(3.25rem, 7vw, 4.5rem);
+  }
+
+  .heading,
+  .tabs,
+  .plans {
+    inline-size: min(100%, 36rem);
+    margin-inline: auto;
+  }
+
+  .heading {
+    margin-block-end: 1.5rem;
+    text-align: start;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid #94a3b8;
+  }
+
+  .tabs button {
+    min-block-size: 2.75rem;
+    padding-inline: .5rem;
+    color: #f4f5f7;
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .tabs button + button {
+    border-inline-start: 1px solid #94a3b8;
+  }
+
+  .tabs button[aria-selected='true'] {
+    background: #facc15;
+    color: #0f172a;
+  }
+
+  .tabs button:focus-visible {
+    position: relative;
+    outline: 2px solid #f4f5f7;
+    outline-offset: -4px;
+  }
+
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    margin-block-start: .75rem;
+  }
+
+  /* The longest plan reserves the space for every selection and keeps the CTA in place. */
+  .plan {
+    display: flex;
+    grid-area: 1 / 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    transition: none;
+  }
+
+  .plan[data-active='false'] {
+    visibility: hidden;
+  }
+
+  .featured {
+    inset: clamp(1.25rem, 5vw, 2rem) clamp(1.25rem, 5vw, 2rem) auto auto;
+    translate: none;
+  }
+
+  .price {
+    margin-block-end: 1rem;
+    padding-block-end: 1rem;
+  }
+
+  .benefits {
+    display: grid;
+    gap: .45rem;
+    margin-block-end: 1.2rem;
+  }
+
+  .benefits > li {
+    margin-block: 0;
+  }
+
+  .inquiry {
+    margin-block-start: auto;
+  }
+}

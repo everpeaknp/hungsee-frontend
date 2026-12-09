@@ -1,6 +1,18 @@
 "use client"
 import { useState, useRef, useEffect } from 'react'
+import Link from 'next/link'
+import { routes } from '@/data/navigation'
 import { CLASSES, TRAINERS } from '@/data/mock-data'
+
+function TrainerAvatar({ name }: { name?: string }) {
+  const initials = name?.split(' ').map(part => part[0]).join('')
+
+  return (
+    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-700 text-xs font-semibold text-white">
+      {initials}
+    </span>
+  )
+}
 
 const DATE_FILTERS = [
   'Today', 'Yesterday', 'This Week', 'This Month', 'Last Month', 
@@ -46,8 +58,8 @@ export default function AdminDashboard() {
     <div className="space-y-12 max-w-[1400px] mx-auto">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
-          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.15em', color: '#93c5fd', textTransform: 'uppercase' }}>Good Morning</span>
-          <h1 style={{ fontFamily: "'Oswald', sans-serif", fontSize: 'clamp(1.75rem, 5vw, 3rem)', fontWeight: 700, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', lineHeight: 1.2, marginTop: '0.5rem', wordBreak: 'break-word' }}>
+          <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.15em', color: '#93c5fd', textTransform: 'uppercase' }}>Good Morning</span>
+          <h1 style={{ fontSize: 'clamp(1.75rem, 5vw, 3rem)', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', lineHeight: 1.2, marginTop: '0.5rem', wordBreak: 'break-word' }}>
             Arena Command Center
           </h1>
         </div>
@@ -98,23 +110,23 @@ export default function AdminDashboard() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-[#0f172a] border border-white/5 p-6 border-t-2 border-t-[#93c5fd] relative overflow-hidden" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
-          <h3 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>{Math.floor(128 * (activeDate === 'Today' || activeDate === 'Yesterday' ? 1 : m/4))}</h3>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Active Members</p>
+          <h3 style={{ fontSize: '2.5rem', color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>{Math.floor(128 * (activeDate === 'Today' || activeDate === 'Yesterday' ? 1 : m/4))}</h3>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Active Members</p>
           <span className="absolute top-6 right-6 text-green-400 text-xs font-bold">+12%</span>
         </div>
         <div className="bg-[#0f172a] border border-white/5 p-6 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
-          <h3 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>{Math.floor(24 * m)}</h3>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Bookings</p>
+          <h3 style={{ fontSize: '2.5rem', color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>{Math.floor(24 * m)}</h3>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Bookings</p>
           <span className="absolute top-6 right-6 text-green-400 text-xs font-bold">+5%</span>
         </div>
         <div className="bg-[#0f172a] border border-white/5 p-6 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
-          <h3 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>{Math.floor(92 - (m%10))}%</h3>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Class Utilization</p>
+          <h3 style={{ fontSize: '2.5rem', color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>{Math.floor(92 - (m%10))}%</h3>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Class Utilization</p>
           <span className="absolute top-6 right-6 text-red-400 text-xs font-bold">-2%</span>
         </div>
         <div className="bg-[#0f172a] border border-white/5 p-6 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
-          <h3 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>NPR {Math.floor(45 * m).toLocaleString()}K</h3>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Revenue</p>
+          <h3 style={{ fontSize: '2.5rem', color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>NPR {Math.floor(45 * m).toLocaleString()}K</h3>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)', marginTop: '0.5rem' }}>Revenue</p>
           <span className="absolute top-6 right-6 text-green-400 text-xs font-bold">+18%</span>
         </div>
       </div>
@@ -127,7 +139,7 @@ export default function AdminDashboard() {
           {/* Revenue & Attendance Graph Placeholder */}
           <div className="bg-[#0f172a] border border-white/5 p-8" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
             <div className="flex justify-between items-center mb-6">
-              <h2 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.5rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Attendance vs Capacity</h2>
+              <h2 style={{ fontSize: '1.5rem', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Attendance vs Capacity</h2>
               <div className="flex gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider">
                 <span className="text-[#93c5fd]">This Week</span>
                 <span>/</span>
@@ -151,8 +163,8 @@ export default function AdminDashboard() {
           {/* Today's Classes */}
           <div>
             <div className="flex justify-between items-end mb-6">
-              <h2 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.5rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Live Schedule</h2>
-              <button className="text-xs font-bold text-[#93c5fd] hover:text-white transition-colors tracking-widest uppercase">View All</button>
+              <h2 style={{ fontSize: '1.5rem', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Live Schedule</h2>
+              <Link href={routes.adminClasses} className="text-xs font-bold text-[#93c5fd] hover:text-white transition-colors tracking-widest uppercase">View Classes</Link>
             </div>
                           {/* Mobile View */}
               <div className="md:hidden flex flex-col gap-4 mt-4">
@@ -163,8 +175,8 @@ export default function AdminDashboard() {
                     <div key={i} className="bg-[#0f172a] border border-white/5 p-5 rounded-lg flex flex-col gap-4" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
                       <div className="flex justify-between items-start">
                         <div>
-                          <p style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>{cls.name}</p>
-                          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', color: 'var(--text-muted-light, #cbd5e1)', marginTop: '0.2rem' }}>{cls.time}</p>
+                          <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 400, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>{cls.name}</p>
+                          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', color: 'var(--text-muted-light, #cbd5e1)', marginTop: '0.2rem' }}>{cls.time}</p>
                         </div>
                         <div>
                           {cls.slots === 0 ? (
@@ -178,14 +190,14 @@ export default function AdminDashboard() {
                       </div>
                       
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden shrink-0"><img src={trainer?.image} alt={trainer?.name} className="w-full h-full object-cover" /></div>
-                        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', color: 'var(--text-muted, #cbd5e1)' }}>{trainer?.name}</span>
+                        <TrainerAvatar name={trainer?.name} />
+                        <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', color: 'var(--text-muted, #cbd5e1)' }}>{trainer?.name}</span>
                       </div>
                       
                       <div className="pt-4 border-t border-white/5">
                         <div className="flex justify-between items-center mb-2">
-                          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Capacity</span>
-                          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', color: 'var(--text-main, #ffffff)' }}>{cls.capacity - cls.slots} / {cls.capacity}</span>
+                          <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Capacity</span>
+                          <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', color: 'var(--text-main, #ffffff)' }}>{cls.capacity - cls.slots} / {cls.capacity}</span>
                         </div>
                         <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-blue-400" style={{ width: `${fillPercentage}%` }}></div></div>
                       </div>
@@ -200,11 +212,11 @@ export default function AdminDashboard() {
                 <table className="w-full text-left border-collapse whitespace-nowrap md:min-w-[800px]">
                   <thead>
                     <tr className="border-b border-white/5 bg-[#0b1120]" style={{ backgroundColor: 'var(--bg-base, #0b1120)' }}>
-                      <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Time</th>
-                      <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Class</th>
-                      <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Trainer</th>
-                      <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Capacity</th>
-                      <th className="p-4 text-right" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Status</th>
+                      <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Time</th>
+                      <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Class</th>
+                      <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Trainer</th>
+                      <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Capacity</th>
+                      <th className="p-4 text-right" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -213,19 +225,19 @@ export default function AdminDashboard() {
                       const fillPercentage = ((cls.capacity - cls.slots) / cls.capacity) * 100
                       return (
                         <tr key={i} className="border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors">
-                          <td className="p-4" data-label="Time" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{cls.time}</td>
+                          <td className="p-4" data-label="Time" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{cls.time}</td>
                           <td className="p-4" data-label="Class">
-                            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>{cls.name}</p>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>{cls.name}</p>
                           </td>
                           <td className="p-4" data-label="Trainer">
                               <div className="flex items-center gap-3 justify-end">
-                                <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden"><img src={trainer?.image} alt={trainer?.name} className="w-full h-full object-cover" /></div>
-                              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{trainer?.name}</span>
+                                <TrainerAvatar name={trainer?.name} />
+                              <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{trainer?.name}</span>
                             </div>
                           </td>
                           <td className="p-4" data-label="Capacity">
                               <div className="flex items-center gap-3 w-32 justify-end">
-                              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{cls.capacity - cls.slots}/{cls.capacity}</span>
+                              <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{cls.capacity - cls.slots}/{cls.capacity}</span>
                               <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-blue-400" style={{ width: `${fillPercentage}%` }}></div></div>
                             </div>
                           </td>
@@ -251,28 +263,28 @@ export default function AdminDashboard() {
         {/* Side Column - Live Feed & Action */}
         <div className="space-y-8">
           <div className="bg-[#0f172a] border border-[#93c5fd]/20 p-8" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
-            <h2 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', marginBottom: '1.5rem' }}>Front Desk Needs Attention</h2>
+            <h2 style={{ fontSize: '1.2rem', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', marginBottom: '1.5rem' }}>Front Desk Needs Attention</h2>
             <div className="space-y-4">
               <div className="flex justify-between items-center p-3 border border-red-400/20 bg-red-400/5">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-red-400 animate-pulse"></div>
                   <span className="text-sm text-gray-300">Member check-in failed (Unpaid)</span>
                 </div>
-                <button className="text-xs font-bold text-white bg-red-500 hover:bg-red-600 px-3 py-1 rounded transition-colors">Resolve</button>
+                <button className="text-xs font-bold text-white bg-red-500 hover:bg-red-600 px-3 py-1 rounded transition-colors max-lg:min-h-11">Resolve</button>
               </div>
               <div className="flex justify-between items-center p-3 border border-yellow-400/20 bg-yellow-400/5">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
                   <span className="text-sm text-gray-300">2 New Lead Inquiries</span>
                 </div>
-                <button className="text-xs font-bold text-white bg-yellow-500 hover:bg-yellow-600 px-3 py-1 rounded transition-colors">View</button>
+                <button className="text-xs font-bold text-white bg-yellow-500 hover:bg-yellow-600 px-3 py-1 rounded transition-colors max-lg:min-h-11">View</button>
               </div>
             </div>
           </div>
 
           <div className="bg-[#0f172a] border border-white/5 p-8" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }}>
             <div className="flex justify-between items-end mb-6">
-              <h2 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Recent Activity</h2>
+              <h2 style={{ fontSize: '1.2rem', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Recent Activity</h2>
             </div>
             <div className="space-y-6 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
               {[
@@ -300,7 +312,7 @@ export default function AdminDashboard() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowCalendar(false)}>
           <div className="bg-[#0f172a] border border-white/10 p-6 max-w-2xl w-full shadow-2xl relative" style={{ backgroundColor: 'var(--bg-surface, #0f172a)' }} onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-6">
-              <h3 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Select Date Range</h3>
+              <h3 style={{ fontSize: '1.2rem', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>Select Date Range</h3>
               <button className="text-gray-400 hover:text-white" onClick={() => setShowCalendar(false)}>
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
               </button>
@@ -311,7 +323,7 @@ export default function AdminDashboard() {
               <div>
                 <div className="flex justify-between items-center mb-4">
                   <button className="text-gray-400 hover:text-white">&lt;</button>
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>August 2024</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>August 2024</span>
                   <button className="text-gray-400 hover:text-white">&gt;</button>
                 </div>
                 <div className="grid grid-cols-7 gap-1 text-center mb-2">
@@ -332,7 +344,7 @@ export default function AdminDashboard() {
               <div>
                 <div className="flex justify-between items-center mb-4">
                   <button className="text-gray-400 hover:text-white">&lt;</button>
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>September 2024</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>September 2024</span>
                   <button className="text-gray-400 hover:text-white">&gt;</button>
                 </div>
                 <div className="grid grid-cols-7 gap-1 text-center mb-2">

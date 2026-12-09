@@ -1,15 +1,14 @@
 'use client'
 
-/* eslint-disable @next/next/no-img-element -- Use the original Unsplash composition in the preview. */
+import Image from 'next/image'
 import { useRef, useSyncExternalStore } from 'react'
 import type { KeyboardEvent, RefObject, TouchEvent } from 'react'
-import type { GalleryPhoto } from './gallery-content'
-import { galleryImage, gallerySourceSet } from './gallery-editorial'
+import { galleryImage, type GalleryMosaicPhoto } from './gallery-editorial'
 import styles from './Gallery.module.css'
 
 type GalleryLightboxProps = {
   dialogRef: RefObject<HTMLDialogElement | null>
-  photo: GalleryPhoto | undefined
+  photo: GalleryMosaicPhoto | undefined
   index: number
   count: number
   canFullscreen: boolean
@@ -113,12 +112,13 @@ export default function GalleryLightbox({ dialogRef, photo, index, count, canFul
             onTouchCancel={() => { swipeStart.current = null }}
           >
             {photo && (
-              <img
+              <Image
                 key={photo.id}
-                src={galleryImage(photo, 1800)}
-                srcSet={gallerySourceSet(photo, [900, 1800])}
+                fill
+                src={galleryImage(photo)}
                 sizes="(max-width: 639px) 96vw, 88vw"
                 alt={photo.alt}
+                loading="eager"
                 decoding="async"
               />
             )}

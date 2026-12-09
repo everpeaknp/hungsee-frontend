@@ -2,6 +2,8 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
+import { CLASSES } from '@/data/mock-data'
+import { accountNavigation, memberBookingPath, routes } from '@/data/navigation'
 
 export default function LoginForm() {
   const router = useRouter()
@@ -19,43 +21,40 @@ export default function LoginForm() {
     if (email.toLowerCase().includes('admin')) {
       localStorage.setItem('isAdmin', 'true')
       localStorage.setItem('isLoggedIn', 'true')
-      router.push('/admin/dashboard')
+      router.replace(routes.adminOverview)
     } else {
       localStorage.setItem('isAdmin', 'false')
       localStorage.setItem('isLoggedIn', 'true')
-      if (redirect) {
-        router.push(redirect)
-      } else {
-        router.push('/member/dashboard')
-      }
+      const booking = CLASSES.find(session => memberBookingPath(session.id) === redirect)
+      if (booking) router.replace(memberBookingPath(booking.id))
+      else router.replace(redirect === routes.memberClasses ? routes.memberClasses : routes.memberOverview)
     }
   }
 
   return (
     <div className="w-full max-w-[440px] mx-auto">
       <div className="mb-12">
-        <h1 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '2.5rem', fontWeight: 700, color: '#ffffff', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Welcome Back</h1>
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '1rem', color: '#cbd5e1' }}>Access your member portal.</p>
+        <h1 style={{ fontSize: '2.5rem', color: '#ffffff', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Welcome Back</h1>
+        <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', color: '#cbd5e1' }}>Access your member portal.</p>
       </div>
 
       <form onSubmit={handleLogin} className="space-y-6">
         <div className="space-y-2">
-          <label style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#94a3b8' }}>Email Address</label>
+          <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#94a3b8' }}>Email Address</label>
           <input 
             type="email" 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
             className="w-full bg-[#0f172a] border border-white/20 p-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#93c5fd] transition-colors"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+            style={{ fontFamily: 'var(--font-sans)' }}
           />
           <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Tip: Use admin@monstergym.com for admin portal</p>
         </div>
         
         <div className="space-y-2">
           <div className="flex justify-between items-baseline">
-            <label style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#94a3b8' }}>Password</label>
-            <a href="#" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#93c5fd' }} className="hover:text-white transition-colors">Forgot?</a>
+            <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#94a3b8' }}>Password</label>
           </div>
           <div className="relative">
             <input 
@@ -64,7 +63,7 @@ export default function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               required
               className="w-full bg-[#0f172a] border border-white/20 p-4 pr-12 text-white placeholder-gray-500 focus:outline-none focus:border-[#93c5fd] transition-colors"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              style={{ fontFamily: 'var(--font-sans)' }}
             />
             <button 
               type="button"
@@ -83,15 +82,15 @@ export default function LoginForm() {
         <button 
           type="submit"
           className="w-full flex justify-center items-center gap-2 group hover:gap-4 transition-all"
-          style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.2rem', fontWeight: 600, color: '#0f172a', textTransform: 'uppercase', background: '#ffffff', padding: '1rem', border: 'none', cursor: 'pointer' }}
+          style={{ fontFamily: 'var(--font-sans)', fontSize: '1.2rem', fontWeight: 600, color: '#0f172a', textTransform: 'uppercase', background: '#ffffff', padding: '1rem', border: 'none', cursor: 'pointer' }}
         >
-          Sign In
+          {accountNavigation.login.name}
           <svg className="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
         </button>
       </form>
 
-      <p className="mt-8 text-center" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: '#64748b' }}>
-        Not a member yet? <Link href="/" className="text-white hover:text-[#93c5fd] font-bold transition-colors">Join the Arena</Link>
+      <p className="mt-8 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', color: '#64748b' }}>
+        Not a member yet? <Link href={accountNavigation.join.href} className="text-white hover:text-[#93c5fd] font-bold transition-colors">{accountNavigation.join.name}</Link>
       </p>
     </div>
   )

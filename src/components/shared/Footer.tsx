@@ -3,14 +3,14 @@
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { gymPhoto, type TrainingFilm } from '@/data/gym-media'
+import { business } from '@/data/business'
+import { accountNavigation, currentPage, footerShortcuts, primaryNavigation, sections } from '@/data/navigation'
+import VisibleTrainingFilm from './VisibleTrainingFilm'
+import { useSignedIn } from './useSignedIn'
 import styles from './Footer.module.css'
 
-const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'The Arena', href: '/arena' },
-  { label: 'Classes', href: '/classes' },
-  { label: 'Gallery', href: '/gallery' },
-]
 const revealThreshold = 0.15
 
 function scrollToTop() {
@@ -18,7 +18,13 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
 }
 
-export default function Footer() {
+export default function Footer({ film, showClosing = true, compactOnMobile = false }: {
+  film?: TrainingFilm
+  showClosing?: boolean
+  compactOnMobile?: boolean
+}) {
+  const pathname = usePathname()
+  const cta = useSignedIn() ? accountNavigation.member : accountNavigation.join
   const footerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -43,47 +49,53 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer ref={footerRef} className={styles.footer}>
+    <footer ref={footerRef} data-nav-theme="dark" className={compactOnMobile ? `${styles.footer} ${styles.compact}` : styles.footer}>
       <div className={styles.inner}>
-        <div className={styles.closing}>
-          <div className={styles.statement}>
-            <h2 className={styles.headline}>
-              <span>Built to be</span>
-              <span>Stronger.</span>
-            </h2>
-            <p>Lift with purpose and find your people at Monster Gym.</p>
-            <Link href="/register" className={styles.cta}>
-              Become a member
-              <span aria-hidden="true">↗</span>
-            </Link>
+        {showClosing && (
+          <div className={styles.closing}>
+            <div className={styles.statement}>
+              <h2 className={styles.headline}>
+                <span>Built to be</span>
+                <span>Stronger.</span>
+              </h2>
+              <p>Lift with purpose and find your people at Monster Gym.</p>
+              <Link href={cta.href} className={styles.cta} aria-current={currentPage(pathname, cta.href)}>
+                {cta.name}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+            <div className={styles.photo}>
+              {film ? <VisibleTrainingFilm film={film} /> : (
+                <Image
+                  src={gymPhoto('barbell-deadlift-training-landscape-01')}
+                  alt="An athlete sets up for a deadlift beside the Monster Gym mural."
+                  fill
+                  sizes={compactOnMobile
+                    ? '(width < 48rem) 32vw, (max-width: 1600px) 39vw, 625px'
+                    : '(max-width: 767px) 90vw, (max-width: 1600px) 39vw, 625px'}
+                />
+              )}
+            </div>
           </div>
-          <div className={styles.photo}>
-            <Image
-              src="/images/arena/strength.webp"
-              alt="An athlete setting up for a barbell deadlift"
-              fill
-              sizes="(max-width: 767px) 90vw, (max-width: 1600px) 39vw, 625px"
-            />
-          </div>
-        </div>
+        )}
 
         <div className={styles.details} data-footer-reveal>
           <nav className={styles.group} aria-label="Footer navigation">
             <h3>Explore</h3>
             <ul className={styles.links}>
-              {navigation.map(({ label, href }) => (
-                <li key={href}><Link href={href}>{label}</Link></li>
+              {primaryNavigation.map(({ name, href }) => (
+                <li key={href}><Link href={href} aria-current={currentPage(pathname, href)}>{name}</Link></li>
               ))}
             </ul>
           </nav>
 
-          <div className={styles.group}>
+          <div id={sections.contact} className={`${styles.group} scroll-mt-24`}>
             <h3>Visit the gym</h3>
             <address>
-              123 Lakeside Road<br />
-              Pokhara, Nepal 33700
+              {business.streetAddress && <>{business.streetAddress}<br /></>}
+              {business.city}, {business.country}{business.postalCode && ` ${business.postalCode}`}
             </address>
-            <p>Mon–Fri · Open 24 hours<br />Sat–Sun · 6 am–10 pm</p>
+            <p>{business.hours || 'Contact the gym for current opening hours.'}</p>
           </div>
         </div>
 
@@ -93,10 +105,13 @@ export default function Footer() {
 
         <div className={styles.utility}>
           <p>© {new Date().getFullYear()} Monster Gym</p>
-          <ul className={styles.legal}>
-            <li>Privacy Policy</li>
-            <li>Terms of Service</li>
-          </ul>
+          <nav className={styles.shortcuts} aria-label="Footer shortcuts">
+            <ul>
+              {footerShortcuts.map(({ name, href }) => (
+                <li key={href}><Link href={href} aria-current={currentPage(pathname, href)}>{name}</Link></li>
+              ))}
+            </ul>
+          </nav>
           <button type="button" className={styles.backToTop} onClick={scrollToTop}>
             Back to top <span aria-hidden="true">↑</span>
           </button>

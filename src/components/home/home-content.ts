@@ -1,106 +1,141 @@
+import { gymPhoto, qualityTrainingClip, type TrainingFilm } from '@/data/gym-media'
+import { routes, sectionLinks } from '@/data/navigation'
+
+export type HomeSlideMedia = {
+  desktop: TrainingFilm
+  mobile: TrainingFilm
+  position: string
+  mobilePosition?: string
+}
+
 export const SLIDES = [
   {
-    type: 'video',
-    src: '/videos/2.mp4',
+    media: {
+      desktop: qualityTrainingClip('cable-chest-training', [1600, 900]),
+      mobile: qualityTrainingClip('sled-push-mobile', [720, 1056]),
+      position: '55% 48%',
+      mobilePosition: '54% 49%',
+    },
     eyebrow: 'Push Your Limits',
     headline: 'TRANSFORM YOUR BODY',
-    sub: 'State-of-the-art facilities & expert training',
+    sub: 'Strength training, conditioning and group workouts in Pokhara',
     cta: 'JOIN NOW',
-      href: '/login',
+    href: routes.register,
   },
   {
-    type: 'video',
-    src: '/videos/3.mp4',
+    media: {
+      desktop: qualityTrainingClip('hero-dumbbell-press', [1600, 900]),
+      mobile: qualityTrainingClip('dumbbell-curls-mobile', [540, 960]),
+      position: '57% 43%',
+      mobilePosition: '58% 50%',
+    },
     eyebrow: 'Train Hard',
     headline: 'STRENGTH & CONDITIONING',
-    sub: 'Achieve your peak performance',
-    cta: 'BOOK A CLASS',
-      href: '/classes',
+    sub: 'From dumbbell work to barbell lifts',
+    cta: 'EXPLORE TRAINING',
+    href: sectionLinks.programs,
   },
   {
-    type: 'video',
-    src: '/videos/5.mp4',
+    media: {
+      desktop: qualityTrainingClip('group-cardio-training', [1440, 810], 'group-cardio-training-v2', .9),
+      mobile: qualityTrainingClip('group-cardio-mobile', [720, 960]),
+      position: '57% 53%',
+      mobilePosition: '44% 59%',
+    },
     eyebrow: 'Join The Community',
     headline: 'GROUP CLASSES',
-    sub: 'High energy, motivating environment to push your limits',
+    sub: 'Find your pace on the indoor turf',
     cta: 'VIEW SCHEDULE',
-      href: '/classes',
+    href: sectionLinks.timetable,
   },
   {
-    type: 'video',
-    src: '/videos/1.mp4',
+    media: {
+      desktop: qualityTrainingClip('personal-training-cable-coaching', [1440, 810]),
+      mobile: qualityTrainingClip('personal-training-cable-coaching-mobile', [720, 810]),
+      position: '58% 44%',
+      mobilePosition: '55% 48%',
+    },
     eyebrow: 'Reach Your Peak',
-    headline: 'ADVANCED TRAINING',
-    sub: 'Personalized programs tailored for you',
+    headline: 'COACHED TRAINING',
+    sub: 'Get guidance on setup, technique and control',
     cta: 'MEET THE EXPERTS',
-      href: '/login',
+    href: sectionLinks.trainers,
   },
   {
-    type: 'video',
-    src: '/videos/4.mp4',
+    media: {
+      desktop: qualityTrainingClip('personal-training-turf-coaching', [1280, 720]),
+      mobile: qualityTrainingClip('hero-turf-mobility-mobile', [640, 800]),
+      position: '56% 42%',
+      mobilePosition: '51% 50%',
+    },
     eyebrow: 'Find Your Balance',
-    headline: 'YOGA & FLEXIBILITY',
-    sub: 'Holistic wellness and recovery',
+    headline: 'MOBILITY & FLEXIBILITY',
+    sub: 'Make time for mat work and controlled movement',
     cta: 'EXPLORE PROGRAMS',
-      href: '/classes',
+    href: sectionLinks.programs,
   },
 ]
+
+const mobileFacilitySlot = '(width < 64rem) calc(.88 * (100vw - 2 * clamp(1.25rem, 5vw, 2rem)))'
 
 export const FACILITIES = [
   {
-    title: 'Aesthetic Environment',
-    desc: 'Architecturally designed spaces that inspire focus and intensity.',
-    image: 'https://images.unsplash.com/photo-1540496905036-5937c10647cc?w=1200&h=1200&fit=crop',
-    span: 'md:col-span-2 md:row-span-2'
+    title: 'Strength Floor',
+    desc: 'Barbells and plates beside the Monster Gym mural.',
+    image: gymPhoto('monster-wall-physique-posing-portrait-01'),
+    alt: 'An athlete poses between weight plates beneath the Monster Gym sign.',
+    position: '50% 34%',
+    span: 'md:col-span-2 md:row-span-2',
+    sizes: `${mobileFacilitySlot}, (width < 1464px) calc(50vw - 40px), 692px`,
   },
   {
-    title: 'Standard Equipments',
-    desc: 'Fully equipped with premium, industry-leading machinery.',
-    image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&h=600&fit=crop',
-    span: 'md:col-span-2 md:row-span-1'
+    title: 'Indoor Turf',
+    desc: 'Open floor space for group workouts and movement drills.',
+    image: gymPhoto('group-cardio-training-landscape-01'),
+    alt: 'A group fitness class raises their knees across the open indoor turf.',
+    position: '55% 51%',
+    span: 'md:col-span-2 md:row-span-1',
+    sizes: `${mobileFacilitySlot}, (width < 1464px) calc(50vw - 40px), 692px`,
   },
   {
-    title: 'Recovery Zones',
-    desc: 'Saunas, ice baths, and dedicated stretching floors.',
-    image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&h=600&fit=crop',
-    span: 'md:col-span-1 md:row-span-1'
+    title: 'Cardio Equipment',
+    desc: 'Stair climbers and treadmills for steady-paced conditioning.',
+    image: gymPhoto('stairmaster-cardio-training-portrait-03'),
+    alt: 'An athlete smiles while holding the rails of a stair climber.',
+    position: '55% 33%',
+    span: 'md:col-span-1 md:row-span-1',
+    sizes: `${mobileFacilitySlot}, (width < 1464px) calc(25vw - 28px), 338px`,
   },
   {
-    title: 'Fuel Bar',
-    desc: 'Pre-workout shots and post-workout protein blends.',
-    image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?w=600&h=600&fit=crop',
-    span: 'md:col-span-1 md:row-span-1'
-  }
-]
-
-export const TRAINERS = [
-  {
-    name: 'Marcus Thorne',
-    role: 'Head Strength Coach',
-    image: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=800&h=1000&fit=crop&auto=format',
-    bio: 'With over a decade of experience, Marcus specializes in strength and conditioning.',
-  },
-  {
-    name: 'Elena Rodriguez',
-    role: 'Yoga & Pilates',
-    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=1000&fit=crop&auto=format',
-    bio: 'Elena brings a holistic approach to fitness, focusing on core strength and flexibility.',
-  },
-  {
-    name: 'David Chen',
-    role: 'HIIT Specialist',
-    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=1000&fit=crop&auto=format',
-    bio: 'David pushes limits with high-intensity interval training designed to burn fat.',
+    title: 'Mat Work & Cooldown',
+    desc: 'Space on the turf for mat exercises and stretching.',
+    image: gymPhoto('group-mat-cooldown-landscape-01'),
+    alt: 'Three participants sit on the turf during a class cooldown.',
+    position: '37% 51%',
+    span: 'md:col-span-1 md:row-span-1',
+    sizes: `${mobileFacilitySlot}, (width < 1464px) calc(25vw - 28px), 338px`,
   },
 ]
 
-export const PROGRAM_CATEGORIES = ['All', 'Strength', 'Cardio', 'Flexibility', 'Combat']
-
-export const PROGRAMS = [
-  { category: 'Strength', label: 'Strength', title: 'Powerlifting', image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=1200&fit=crop&auto=format' },
-  { category: 'Cardio', label: 'Cardio', title: 'HIIT Blast', image: 'https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=800&h=1200&fit=crop&auto=format' },
-  { category: 'Flexibility', label: 'Flexibility', title: 'Vinyasa Yoga', image: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&h=1200&fit=crop&auto=format' },
-  { category: 'Combat', label: 'Combat', title: 'Muay Thai', image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=1200&fit=crop&auto=format' },
+export const COACHING = [
+  {
+    title: 'Strength',
+    alt: 'A coach in yellow guides an athlete at a cable station.',
+    image: gymPhoto('personal-training-cable-coaching-landscape-01'),
+    position: '49% center',
+  },
+  {
+    title: 'Mobility',
+    alt: 'A trainer demonstrates a standing overhead stretch.',
+    image: gymPhoto('trainer-stretching-portrait-01'),
+    position: 'center 34%',
+  },
+  {
+    title: 'Group Fitness',
+    alt: 'A trainer in blue leads participants through a high-knee exercise.',
+    image: gymPhoto('trainer-leading-cardio-class-portrait-01'),
+    position: 'center 42%',
+  },
 ]
 
 export const MEMBERSHIPS = [
@@ -108,37 +143,18 @@ export const MEMBERSHIPS = [
     title: 'Basic',
     price: 'NPR 3,000',
     period: '/ mo',
-    features: ['Access to gym floor', 'Locker access', 'Free WiFi'],
+    features: ['Strength floor', 'Cardio equipment', 'Indoor turf'],
   },
   {
     title: 'Pro',
     price: 'NPR 5,000',
     period: '/ mo',
-    features: ['Access to gym floor', 'All group classes', '1 PT session/mo', 'Sauna access'],
+    features: ['Gym floor access', 'Group fitness', 'Personal coaching', 'Mat work'],
   },
   {
     title: 'Elite',
     price: 'NPR 8,000',
     period: '/ mo',
-    features: ['Unlimited access', 'Unlimited classes', '4 PT sessions/mo', 'Nutrition plan', 'Priority booking'],
-  }
-]
-
-export const SCHEDULE = [
-  { time: '06:00 AM', name: 'CrossFit', trainer: 'Marcus Thorne', slots: 3, intensity: 'High' },
-  { time: '08:00 AM', name: 'Vinyasa Yoga', trainer: 'Elena Rodriguez', slots: 12, intensity: 'Low' },
-  { time: '05:30 PM', name: 'Powerlifting', trainer: 'Marcus Thorne', slots: 0, intensity: 'High' },
-  { time: '07:00 PM', name: 'HIIT Blast', trainer: 'David Chen', slots: 5, intensity: 'High' },
-]
-
-export const COMMUNITY_REVIEWS = [
-  { name: 'Alex Thompson', rating: 5, date: '2 weeks ago', text: 'Best equipment in the city. The atmosphere completely changes your mindset the second you walk in.' },
-  { name: 'Priya Sharma', rating: 5, date: '1 month ago', text: 'Incredible coaches. They don’t just watch you workout, they actually correct your form and push you.' },
-  { name: 'James Carter', rating: 5, date: '2 months ago', text: 'Worth every penny. The facilities are spotless and the community is extremely supportive of beginners.' }
-]
-
-export const TESTIMONIALS = [
-  { text: "The energy in this arena is unmatched. The aesthetic environment and the standard of equipment pushed me further than I ever thought possible.", author: "SARAH JENKINS", role: "ELITE MEMBER" },
-  { text: "I've trained in facilities all over the world. Monster Gym brings a standard to fitness that you simply cannot find anywhere else.", author: "MICHAEL T.", role: "PRO ATHLETE" },
-  { text: "More than a gym. It's a community pushing each other. The coaches actually care about your progression and longevity.", author: "DAVID CHEN", role: "POWERLIFTER" }
+    features: ['Gym floor access', 'Group fitness', 'Personal coaching', 'Strength and conditioning', 'Mobility and cooldowns'],
+  },
 ]

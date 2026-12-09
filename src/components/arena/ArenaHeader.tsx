@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- Use the existing Arena photo directly. */
+import Image from 'next/image'
 import { arenaHeaderPhoto } from '@/data/arena-content'
 import styles from './Arena.module.css'
 
@@ -16,18 +16,19 @@ export default function ArenaHeader() {
           </h1>
           <div className={styles.heroMask}>
             <p className={styles.heroDescription} data-arena-opening>
-              The training floor, equipment and recovery spaces at Monster Gym.
+              See the training floor, indoor turf and equipment at Monster Gym.
             </p>
           </div>
         </div>
       </div>
       <figure className={styles.heroPhoto} data-arena-hero>
         <div className={styles.heroImage} data-arena-hero-image>
-          <img
-            src={arenaHeaderPhoto}
-            alt="Squat racks and colorful weight plates on an open gym floor."
-            width={2000}
-            height={1200}
+          <Image
+            src={arenaHeaderPhoto.src}
+            alt={arenaHeaderPhoto.alt}
+            fill
+            sizes="100vw"
+            loading="eager"
             fetchPriority="high"
           />
         </div>

@@ -71,7 +71,7 @@
   position: absolute;
   inset: 0;
   background: var(--arena-navy);
-  transform: scaleX(var(--equipment-progress, var(--native-progress, 0)));
+  transform: scaleX(0);
   transform-origin: left;
 }
 
@@ -155,9 +155,9 @@
   object-position: var(--equipment-focus, center);
 }
 
-.panel[data-equipment='squat-racks'] { --equipment-focus: 57% 54%; }
-.panel[data-equipment='resistance-bands'] { --equipment-focus: 50% 37%; }
-.panel[data-equipment='kettlebells'] { --equipment-focus: 50% 42%; }
+.panel[data-equipment='free-weights'] { --equipment-focus: center 61%; }
+.panel[data-equipment='cardio-equipment'] { --equipment-focus: center 35%; }
+.panel[data-equipment='squat-racks'] { --equipment-focus: center 37%; }
 
 .caption {
   display: grid;

@@ -20,14 +20,14 @@ export default function AdminClasses() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
-          <h1 style={{ fontFamily: "'Oswald', sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', lineHeight: 1.2 }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', lineHeight: 1.2 }}>
             Manage Classes
           </h1>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: 'var(--text-muted, #64748b)' }}>Schedule and organize arena sessions</p>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', color: 'var(--text-muted, #64748b)' }}>Schedule and organize arena sessions</p>
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-inverted, #0f172a)', background: 'var(--text-main, #ffffff)', padding: '0.8rem 1.5rem', border: 'none', cursor: 'pointer' }} className="hover:bg-gray-200 transition-colors">
+          style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-inverted, #0f172a)', background: 'var(--text-main, #ffffff)', padding: '0.8rem 1.5rem', border: 'none', cursor: 'pointer' }} className="hover:bg-gray-200 transition-colors">
           + Add Class
         </button>
       </div>
@@ -41,29 +41,29 @@ export default function AdminClasses() {
               <div key={cls.id || i} className="bg-[#0f172a] border border-white/5 p-5 rounded-lg flex flex-col gap-4 relative">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>{cls.name}</p>
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#93c5fd', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.2rem' }}>{program?.category}</p>
+                    <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 400, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>{cls.name}</p>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: '#93c5fd', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.2rem' }}>{program?.category}</p>
                   </div>
                   <div className="text-right">
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>{cls.date}</p>
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>{cls.time}</p>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>{cls.date}</p>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>{cls.time}</p>
                   </div>
                 </div>
                 
                 <div className="flex justify-between items-center mt-2">
                   <div className="flex flex-col">
-                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Trainer</span>
-                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', color: 'var(--text-main, #ffffff)', marginTop: '0.2rem' }}>{trainer?.name}</span>
+                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Trainer</span>
+                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', color: 'var(--text-main, #ffffff)', marginTop: '0.2rem' }}>{trainer?.name}</span>
                   </div>
                   <div className="flex flex-col items-end">
-                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Bookings</span>
+                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Bookings</span>
                     <span className="px-3 py-1 bg-white/5 rounded-full text-xs font-bold text-white tracking-widest mt-1">{cls.capacity - cls.slots} / {cls.capacity}</span>
                   </div>
                 </div>
                 
                 <div className="pt-4 border-t border-white/5 flex justify-end gap-4 mt-2">
-                  <button className="text-gray-400 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">Edit</button>
-                  <button onClick={() => setClasses(classes.filter(c => c.id !== cls.id))} className="text-red-400 hover:text-red-300 transition-colors text-sm font-bold uppercase tracking-widest">Delete</button>
+                  <button className="min-h-11 min-w-11 text-gray-400 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">Edit</button>
+                  <button onClick={() => setClasses(classes.filter(c => c.id !== cls.id))} className="min-h-11 min-w-11 text-red-400 hover:text-red-300 transition-colors text-sm font-bold uppercase tracking-widest">Delete</button>
                 </div>
               </div>
             )
@@ -76,11 +76,11 @@ export default function AdminClasses() {
           <table className="w-full text-left border-collapse whitespace-nowrap md:min-w-[800px]">
             <thead>
               <tr className="border-b border-white/5 bg-[#0b1120]">
-                <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Date & Time</th>
-                <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Class Name</th>
-                <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Trainer</th>
-                <th className="p-4" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Bookings</th>
-                <th className="p-4 text-right" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Actions</th>
+                <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Date & Time</th>
+                <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Class Name</th>
+                <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Trainer</th>
+                <th className="p-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Bookings</th>
+                <th className="p-4 text-right" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted, #64748b)' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -91,16 +91,16 @@ export default function AdminClasses() {
                   <tr key={cls.id || i} className="border-b border-white/5 hover:bg-white/5 transition-colors">
                     <td className="p-4" data-label="Date & Time">
                         <div className="flex flex-col items-end">
-                        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>{cls.date}</p>
-                      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>{cls.time}</p>
+                        <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main, #ffffff)' }}>{cls.date}</p>
+                      <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>{cls.time}</p>
                     </div></td>
                     <td className="p-4" data-label="Class Name">
-                        <div className="flex flex-col items-end"><p style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', fontWeight: 500, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>{cls.name}</p>
-                      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#93c5fd', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{program?.category}</p>
+                        <div className="flex flex-col items-end"><p style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 400, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase' }}>{cls.name}</p>
+                      <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: '#93c5fd', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{program?.category}</p>
                     </div>
                       </td>
                     <td className="p-4" data-label="Trainer">
-                          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{trainer?.name}</p>
+                          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', color: 'var(--text-muted-light, #cbd5e1)' }}>{trainer?.name}</p>
                     </td>
                     <td className="p-4" data-label="Bookings">
                         <span className="px-3 py-1 bg-white/5 rounded-full text-xs font-bold text-white tracking-widest">{cls.capacity - cls.slots} / {cls.capacity}</span>
@@ -120,12 +120,12 @@ export default function AdminClasses() {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}>
-          <div className="bg-[#0f172a] border border-white/10 p-8 max-w-lg w-full relative" onClick={e => e.stopPropagation()}>
-            <button className="absolute top-4 right-4 text-white/50 hover:text-white" onClick={() => setIsModalOpen(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm max-lg:items-start max-lg:overflow-y-auto max-lg:overscroll-contain" onClick={() => setIsModalOpen(false)}>
+          <div className="bg-[#0f172a] border border-white/10 p-8 max-w-lg w-full relative max-lg:my-auto max-sm:p-5" role="dialog" aria-label="Add class" onClick={e => e.stopPropagation()}>
+            <button type="button" aria-label="Close add class" className="absolute top-4 right-4 text-white/50 hover:text-white max-lg:top-2 max-lg:right-2 max-lg:grid max-lg:size-11 max-lg:place-items-center" onClick={() => setIsModalOpen(false)}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
-            <h3 style={{ fontFamily: "'Oswald', sans-serif", fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', marginBottom: '1.5rem' }}>Add New Class</h3>
+            <h3 style={{ fontSize: '1.5rem', color: 'var(--text-main, #ffffff)', textTransform: 'uppercase', marginBottom: '1.5rem' }}>Add New Class</h3>
             
             <form onSubmit={handleAddClass} className="space-y-4">
               <div>
@@ -162,7 +162,7 @@ export default function AdminClasses() {
               </div>
               
               <div className="pt-4 mt-6 border-t border-white/10 text-right">
-                <button type="submit" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-inverted, #0f172a)', background: '#93c5fd', padding: '1rem 2rem', border: 'none', cursor: 'pointer' }} className="hover:bg-white transition-colors">
+                <button type="submit" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-inverted, #0f172a)', background: '#93c5fd', padding: '1rem 2rem', border: 'none', cursor: 'pointer' }} className="hover:bg-white transition-colors">
                   Save Class
                 </button>
               </div>

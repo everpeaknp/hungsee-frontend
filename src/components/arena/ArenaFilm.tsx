@@ -1,63 +1,47 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { arenaIntroPhoto } from '@/data/arena-content'
+import { useRef, useState } from 'react'
+import { selectTrainingVideo, useResponsiveVideo } from '@/components/shared/responsive-video'
+import { useMediaVisibility } from '@/components/shared/useMediaVisibility'
+import { playVideo } from '@/components/shared/useVisibleVideo'
+import { arenaFilm } from '@/data/arena-content'
 import styles from './ArenaExplore.module.css'
+
+const portraitFraming = '(max-aspect-ratio: 4/5)'
 
 export default function ArenaFilm() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const manuallyPaused = useRef(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let inView = false
-
-    const syncPlayback = () => {
-      if (inView && !reducedMotion.matches && !manuallyPaused.current) {
-        void video.play().catch(() => {})
-      } else {
-        video.pause()
-      }
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .15
-      syncPlayback()
-    }, { threshold: .15 })
-
-    observer.observe(video)
-    reducedMotion.addEventListener('change', syncPlayback)
-    return () => {
-      observer.disconnect()
-      reducedMotion.removeEventListener('change', syncPlayback)
-    }
-  }, [])
+  const { visible, allowMotion } = useMediaVisibility(videoRef, .15)
+  const [preference, setPreference] = useState<'auto' | 'play' | 'pause'>('auto')
+  useResponsiveVideo(null, videoRef, arenaFilm, portraitFraming, visible && (preference === 'play' || (preference === 'auto' && allowMotion)))
 
   function togglePlayback() {
     const video = videoRef.current
-    if (!video) return
-
-    manuallyPaused.current = !video.paused
-    if (manuallyPaused.current) video.pause()
-    else void video.play().catch(() => {})
+    if (!video || video.error) return
+    if (!video.paused) {
+      setPreference('pause')
+      video.pause()
+      return
+    }
+    const source = video.getAttribute('src') ?? selectTrainingVideo(arenaFilm, portraitFraming, video)
+    if (source) {
+      setPreference('play')
+      playVideo(video, source)
+    }
   }
 
   return (
-    <section className={styles.film} aria-label="Training film" data-arena-film>
+    <section data-nav-theme="dark" className={styles.film} aria-label="Training film" data-arena-film>
       <div className={styles.filmFrame} data-arena-film-frame>
         <video
           ref={videoRef}
           className={styles.filmMedia}
-          src="/videos/1.mp4"
-          poster={arenaIntroPhoto.src}
-          aria-label="Training film showing an athlete lifting in a gym"
+          poster={arenaFilm.desktop.poster}
+          aria-label="An athlete performs calisthenics on a straight bar at Monster Gym"
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
         />
         <button
           type="button"

@@ -1,19 +1,19 @@
-/* eslint-disable @next/next/no-img-element -- Keep the original photo formats and responsive Unsplash URLs. */
-import type { CSSProperties, MouseEventHandler } from 'react'
-import type { GalleryPhoto } from './gallery-content'
-import { galleryImage, gallerySourceSet } from './gallery-editorial'
+import Image from 'next/image'
+import type { MouseEventHandler } from 'react'
+import { galleryImage, type GalleryMosaicPhoto } from './gallery-editorial'
+import galleryPreviews from './gallery-previews.json'
 import styles from './Gallery.module.css'
 
 type GalleryPhotoButtonProps = {
-  photo: GalleryPhoto
+  photo: GalleryMosaicPhoto
   sizes: string
   priority?: 'high' | 'auto'
   onClick: MouseEventHandler<HTMLButtonElement>
 }
 
-const displayWidths = [420, 720, 1100, 1600]
-
 export default function GalleryPhotoButton({ photo, sizes, priority, onClick }: GalleryPhotoButtonProps) {
+  const preview = (galleryPreviews as Record<string, string>)[photo.id]
+
   return (
     <button
       type="button"
@@ -22,20 +22,20 @@ export default function GalleryPhotoButton({ photo, sizes, priority, onClick }: 
       aria-haspopup="dialog"
       onClick={onClick}
       data-photo={photo.id}
-      style={{ '--photo-y': `${(photo.focalY ?? .5) * 100}%` } as CSSProperties}
     >
-      <span className={styles.photoMedia}>
-        <img
-          src={galleryImage(photo, 720)}
-          srcSet={gallerySourceSet(photo, displayWidths)}
+      <span className={styles.photoMedia} data-gallery-media>
+        <Image
+          fill
+          src={galleryImage(photo)}
           sizes={sizes}
           alt={photo.alt}
+          placeholder={preview ? `data:image/webp;base64,${preview}` : 'empty'}
+          style={{ objectFit: 'cover', objectPosition: 'var(--active-photo-position)' }}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority}
           decoding="async"
         />
       </span>
-      <span className={styles.previewIcon} aria-hidden="true">↗</span>
     </button>
   )
 }
