@@ -1,0 +1,224 @@
+.track {
+  --navbar-height: 80px;
+  --scroll-distance: clamp(26rem, 68svh, 44rem);
+
+  position: relative;
+  background-color: #e8ebef;
+}
+
+/* The spacer defines the sticky travel independently of browser toolbar changes. */
+.track[data-scroll-motion]::after {
+  content: '';
+  display: block;
+  block-size: var(--scroll-distance);
+}
+
+.stage {
+  --stage-inset: clamp(0.75rem, 2svh, 1.25rem);
+  --available-height: calc(100svh - var(--navbar-height) - 2 * var(--stage-inset));
+  --canvas-height: 52;
+  --opening-scale: 1.95;
+  --opening-top: 2;
+  --edge-width: clamp(1.5rem, 4vw, 4rem);
+  --edge-blur: clamp(1.5px, 0.22vw, 3px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-block: var(--stage-inset);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.track[data-scroll-motion] .stage {
+  position: sticky;
+  inset-block-start: var(--navbar-height);
+}
+
+.field {
+  position: relative;
+  container-type: inline-size;
+  inline-size: min(102%, 120rem, calc(var(--available-height) * 100 / var(--canvas-height)));
+  aspect-ratio: 100 / var(--canvas-height);
+}
+
+.tile {
+  --left: var(--desktop-left);
+  --top: var(--desktop-top);
+  --width: var(--desktop-width);
+  --ratio: var(--desktop-ratio);
+  --focus: var(--desktop-focus);
+
+  position: absolute;
+  inset-inline-start: calc(var(--left) * 1cqi);
+  inset-block-start: calc(var(--top) * 1cqi);
+  inline-size: calc(var(--width) * 1cqi);
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: clamp(0.4rem, 0.8vw, 1rem);
+}
+
+.tile img {
+  object-fit: cover;
+  object-position: var(--focus);
+}
+
+.tile[data-grayscale='true'] img {
+  filter: grayscale(1);
+}
+
+.tile[data-anchor='true'] {
+  z-index: 2;
+  container-type: inline-size;
+  background: #212838;
+  transform-origin: top center;
+}
+
+.tile[data-anchor='true'] img {
+  filter: grayscale(1) brightness(0.74);
+}
+
+.heading {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.65rem, 20cqi, 3.25rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0.08em 0.22em rgb(0 0 0 / 75%);
+}
+
+.headingMask {
+  display: grid;
+  inline-size: 90%;
+  overflow: hidden;
+  padding-block: 0.08em;
+}
+
+.headingMask > span {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+}
+
+.headingMask > [data-collage-opening] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* CSS paints the opening frame and headline before GSAP or images below it hydrate. */
+  .tile[data-anchor='true'] {
+    --opening-progress: 0;
+
+    transform:
+      translateY(calc((var(--opening-top) - var(--top)) * 1cqi * (1 - var(--opening-progress))))
+      scale(calc(1 + (var(--opening-scale) - 1) * (1 - var(--opening-progress))));
+  }
+
+  .tile[data-anchor='false'] {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+
+  .headingMask > [data-collage-opening] {
+    opacity: 1;
+  }
+
+  .headingMask > [data-collage-closing] {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .track {
+    --navbar-height: 0px;
+    --scroll-distance: clamp(6rem, 20svh, 13rem);
+  }
+
+  .stage {
+    --canvas-height: 162;
+    --opening-scale: 1.28;
+    --opening-top: 0;
+    --edge-width: clamp(0.75rem, 4vw, 1.4rem);
+    --edge-blur: 1.5px;
+  }
+
+  .field {
+    inline-size: min(101%, 29rem, calc(var(--available-height) * 100 / var(--canvas-height)));
+  }
+
+  .tile {
+    --left: var(--portrait-left);
+    --top: var(--portrait-top);
+    --width: var(--portrait-width);
+    --ratio: var(--portrait-ratio);
+    --focus: var(--portrait-focus);
+  }
+
+  .tile:not([data-compact]) {
+    display: none;
+  }
+
+  .heading {
+    font-size: clamp(0.75rem, 17cqi, 2.5rem);
+  }
+}
+
+@media (max-width: 1023px) and (orientation: landscape) {
+  .track { --scroll-distance: clamp(4rem, 18svh, 9rem); }
+
+  .stage {
+    --canvas-height: 38;
+    --opening-scale: 1.16;
+  }
+
+  .field {
+    inline-size: min(101%, calc(var(--available-height) * 100 / var(--canvas-height)));
+  }
+
+  .tile {
+    --left: var(--landscape-left);
+    --top: var(--landscape-top);
+    --width: var(--landscape-width);
+    --ratio: var(--landscape-ratio);
+    --focus: var(--landscape-focus);
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .stage::before,
+  .stage::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inline-size: var(--edge-width);
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(var(--edge-blur));
+    backdrop-filter: blur(var(--edge-blur));
+    mask-image: linear-gradient(
+      var(--edge-direction),
+      #000,
+      rgb(0 0 0 / 60%) 35%,
+      rgb(0 0 0 / 16%) 72%,
+      transparent
+    );
+  }
+
+  .stage::before {
+    --edge-direction: to right;
+    left: 0;
+  }
+
+  .stage::after {
+    --edge-direction: to left;
+    right: 0;
+  }
+}

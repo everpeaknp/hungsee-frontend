@@ -1,0 +1,101 @@
+.progress {
+  display: none;
+}
+
+@media (width < 64rem) {
+  .section {
+    --facility-gutter: clamp(1.25rem, 5vw, 2rem);
+    padding-block: clamp(3.25rem, 7vw, 4.5rem);
+  }
+
+  .heading {
+    align-items: start;
+    margin-block-end: 1.5rem;
+  }
+
+  .rail {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    grid-auto-rows: clamp(17rem, 72vw, 23rem);
+    gap: .75rem;
+    margin-inline: calc(-1 * var(--facility-gutter));
+    padding-inline: var(--facility-gutter);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--facility-gutter);
+  }
+
+  .tile {
+    grid-column: auto;
+    grid-row: auto;
+    scroll-snap-align: start;
+  }
+
+  .caption {
+    padding: 1rem;
+  }
+
+  .caption h3 {
+    font-size: clamp(1.55rem, 5.5vw, 2rem);
+    line-height: 1.05;
+  }
+
+  .description {
+    font-size: .9375rem;
+  }
+
+  .progress {
+    display: flex;
+    justify-content: flex-start;
+    gap: .375rem;
+  }
+
+  .progress button {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    cursor: pointer;
+  }
+
+  .progress button::after {
+    content: '';
+    inline-size: 100%;
+    block-size: 2px;
+    background: #94a3b8;
+  }
+
+  .progress button[aria-current]::after {
+    background: #facc15;
+  }
+
+  .progress button:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: -2px;
+  }
+}
+
+@media (width >= 64rem) and (hover: hover) and (pointer: fine) {
+  .description {
+    opacity: 0;
+  }
+
+  .tile:hover .description {
+    opacity: 1;
+  }
+}
+
+@media (width >= 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .description {
+    transform: translateY(20px);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+
+  .tile:hover .description {
+    transform: none;
+  }
+}

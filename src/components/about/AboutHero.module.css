@@ -1,0 +1,248 @@
+.hero {
+  background: var(--navy);
+  color: var(--color-background);
+}
+
+.stage {
+  --frame-top: 13%;
+  --frame-right: 5.2%;
+  --frame-bottom: 8%;
+  --frame-left: 31%;
+  --photo-x: 13%;
+  --photo-y: 2%;
+  --photo-scale: .91;
+  --outline-mix: 0;
+  --title-y: 0%;
+  --title-opacity: 1;
+  --eyebrow-opacity: 1;
+  --statement-y: 0%;
+  --title-top: max(8.8rem, 18svh);
+  --hero-edge: max(var(--gutter), calc((100% - 98rem) / 2 + var(--gutter)));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  block-size: 100svh;
+  min-block-size: 26rem;
+  background: var(--navy);
+}
+
+.stage::before {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: var(--story-edge, 0%);
+  background: var(--paper);
+  content: '';
+}
+
+.frame,
+.plate,
+.media,
+.fill,
+.outline {
+  position: absolute;
+  inset: 0;
+}
+
+.frame {
+  clip-path: inset(
+    calc(var(--frame-top) + var(--reveal-top, 0%))
+    var(--frame-right)
+    calc(var(--frame-bottom) + var(--reveal-bottom, 0%) + var(--story-edge, 0%))
+    calc(var(--frame-left) + var(--reveal-left, 0%))
+  );
+}
+
+.plate {
+  transform: translate(var(--photo-x), var(--photo-y)) scale(var(--photo-scale));
+}
+
+.media {
+  background: var(--hero-poster) var(--film-focus, 50% 39%) / cover no-repeat;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--film-focus, 50% 39%);
+}
+
+.video[data-unavailable] { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .video { visibility: hidden; }
+}
+
+.eyebrow {
+  position: absolute;
+  inset-block-start: calc(var(--title-top) - 2rem);
+  inset-inline-start: var(--hero-edge);
+  z-index: 1;
+  color: var(--yellow);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  opacity: var(--eyebrow-opacity);
+}
+
+.fill,
+.outline {
+  pointer-events: none;
+}
+
+.fill {
+  /* The frame removes the fill at the same coordinates that admit the stroke. */
+  mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(to right,
+      transparent 0 var(--frame-left),
+      rgb(0 0 0 / var(--outline-mix)) var(--frame-left) calc(100% - var(--frame-right)),
+      transparent calc(100% - var(--frame-right))
+    ),
+    linear-gradient(to bottom,
+      transparent 0 var(--frame-top),
+      #000 var(--frame-top) calc(100% - var(--frame-bottom)),
+      transparent calc(100% - var(--frame-bottom))
+    );
+  mask-composite: subtract, intersect;
+}
+
+.outline {
+  clip-path: inset(var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left));
+  opacity: var(--outline-mix);
+}
+
+.title {
+  position: absolute;
+  inset-block-start: var(--title-top);
+  inset-inline-start: var(--hero-edge);
+  margin: 0;
+  font: 400 clamp(3.25rem, min(15vw, 22svh), 15.5rem)/.88 var(--font-display);
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: var(--title-opacity);
+  transform: translateY(var(--title-y));
+}
+
+.line {
+  display: block;
+  overflow: clip;
+  padding: .045em .085em .085em .035em;
+  margin: -.045em -.085em -.06em -.035em;
+}
+
+.line > span { display: block; }
+.line:nth-child(2) { padding-inline-start: .23em; }
+.line:last-child {
+  padding-inline-start: .66em;
+  color: var(--yellow);
+}
+
+.outline .line {
+  -webkit-text-stroke: clamp(1px, .014em, 3px) currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+.statement {
+  position: absolute;
+  inset-inline-start: max(var(--gutter), 6.5%);
+  inset-block-end: max(1.75rem, 5svh);
+  color: var(--color-background);
+  font: 400 clamp(2rem, min(5.7vw, 8.4svh), 6.8rem)/.96 var(--font-display);
+  letter-spacing: -.024em;
+  text-transform: uppercase;
+  transform: translateY(var(--statement-y));
+  text-shadow: 0 .035em .10em rgb(11 17 32 / 90%), 0 .05em .25em rgb(11 17 32 / 62%);
+}
+
+.statementMask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: .08em;
+  padding-inline-end: .15em;
+}
+
+.statementMask > span { display: block; }
+.statementMask:last-child {
+  margin-inline-start: .56em;
+  color: var(--yellow);
+}
+
+@media (48rem <= width < 64rem) {
+  .stage {
+    --frame-left: 27%;
+    --photo-x: 11%;
+  }
+
+  .title { font-size: clamp(3.25rem, min(19vw, 20svh), 11.5rem); }
+}
+
+@media (width < 48rem) {
+  .stage {
+    --frame-top: 21%;
+    --frame-right: 0%;
+    --frame-bottom: 8%;
+    --frame-left: 23%;
+    --photo-x: 9%;
+    --photo-y: 7%;
+    --photo-scale: .87;
+    --film-focus: 56% 46%;
+    --title-top: max(calc(7.3rem + env(safe-area-inset-top, 0px)), 21svh);
+  }
+
+  .eyebrow {
+    inset-block-start: calc(var(--title-top) - 2.45rem);
+    max-inline-size: calc(100% - 2 * var(--gutter));
+  }
+
+  .title { font-size: clamp(2.75rem, min(24vw, 21svh), 8.25rem); }
+  .line:nth-child(2) { padding-inline-start: .11em; }
+  .line:last-child { padding-inline-start: .49em; }
+
+  .statement {
+    inset-inline-start: var(--gutter);
+    inset-block-end: max(5svh, calc(1rem + env(safe-area-inset-bottom, 0px)));
+    font-size: clamp(1.85rem, 9.6vw, 4.35rem);
+  }
+
+  .statementMask:last-child { margin-inline-start: .42em; }
+}
+
+@media (height < 34rem) {
+  .stage {
+    --title-top: max(6rem, 25%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Reserve the entrance on first paint, with a visible fallback when hydration is delayed. */
+  .stage:not([data-about-hero-ready]) .line > span {
+    animation: openingLine .58s .52s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .stage:not([data-about-hero-ready]) .frame {
+    animation: openingFrame .62s .52s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .stage:not([data-about-hero-ready]) .statement {
+    animation: openingStatement .3s 1.14s ease-out both;
+  }
+}
+
+@keyframes openingLine {
+  from { transform: translateY(111%); }
+}
+
+@keyframes openingFrame {
+  from {
+    clip-path: inset(calc(var(--frame-top) + 7%) var(--frame-right) calc(var(--frame-bottom) + 10%) calc(var(--frame-left) + 17%));
+  }
+}
+
+@keyframes openingStatement {
+  from { opacity: 0; }
+}

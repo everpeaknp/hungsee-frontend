@@ -1,0 +1,183 @@
+.film {
+  position: relative;
+  block-size: var(--arena-view);
+  overflow: clip;
+  background: var(--arena-dark);
+}
+
+.filmFrame {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(var(--film-inset, 0) * var(--arena-inset)) 0);
+}
+
+.filmFrame:focus-within {
+  clip-path: inset(0);
+}
+
+.filmMedia {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 53% 37%;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .filmMedia { object-position: 50% 48%; }
+}
+
+@media (width >= 64rem) and (min-aspect-ratio: 2/1) {
+  .filmFrame {
+    max-inline-size: calc(var(--arena-view) * 1.9);
+    margin-inline: auto;
+  }
+}
+
+.filmToggle {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.film .filmToggle:focus-visible {
+  outline-offset: -5px;
+}
+
+.experienceTitle {
+  font-size: clamp(2.85rem, 7vw, 7rem);
+  line-height: .94;
+  letter-spacing: -.04em;
+}
+
+.experience {
+  padding-block: var(--arena-section-space) clamp(2.75rem, 5.8vw, 5.5rem);
+  background: var(--arena-paper);
+  color: var(--arena-navy);
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: start;
+  gap: var(--arena-grid-gap);
+}
+
+.experienceHeading {
+  grid-area: 1 / 1;
+}
+
+.experienceTitle > span {
+  display: block;
+  overflow: clip;
+  padding-block-end: .065em;
+}
+
+.experienceTitle > span:last-child {
+  margin-inline-start: clamp(1.25rem, 10vw, 10rem);
+}
+
+.experienceTitle > span > span {
+  display: block;
+}
+
+.experienceImage {
+  position: relative;
+  overflow: clip;
+  background: #cbd2dc;
+}
+
+.experienceImage img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--photo-focus, center);
+}
+
+.experienceGroup {
+  grid-area: 2 / 1;
+  aspect-ratio: 1.7;
+  --photo-focus: 56% 49%;
+  clip-path: inset(0 0 calc(15% * var(--experience-mask, 0)));
+}
+
+.experienceDetail {
+  grid-area: 2 / 2;
+  margin-block-start: clamp(1.5rem, 4.5vw, 5rem);
+  margin-inline-start: calc(-1.25 * var(--arena-grid-gap));
+  border-inline-start: 5px solid var(--arena-paper);
+  z-index: 1;
+  aspect-ratio: 1 / 1.08;
+  --photo-focus: center 64%;
+  clip-path: inset(0 calc(26% * var(--experience-mask, 0)) 0 0);
+}
+
+.experienceCopy {
+  grid-area: 1 / 2;
+  align-self: end;
+  color: var(--arena-dark-copy);
+}
+
+.galleryLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block-start: .8rem;
+  padding: .55rem 0 .25rem;
+  border-block-end: 2px solid var(--arena-navy);
+  color: var(--arena-navy);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.galleryLink:hover {
+  border-color: currentColor;
+  color: #24447a;
+}
+
+@media (width < 48rem) {
+  .experienceTitle {
+    font-size: clamp(2.55rem, 10vw, 5rem);
+  }
+
+  .experienceGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+    gap: 1rem;
+  }
+
+  .experienceHeading {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .experienceGroup {
+    grid-area: 3 / 1 / 4 / -1;
+    aspect-ratio: 1.48;
+  }
+
+  .experienceDetail {
+    grid-area: 4 / 2;
+    margin-block-start: -2rem;
+    margin-inline-start: 0;
+    border-block-start: 5px solid var(--arena-paper);
+    border-inline-start: 5px solid var(--arena-paper);
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .experienceCopy {
+    display: contents;
+  }
+
+  .experienceCopy p {
+    grid-area: 2 / 1 / 3 / -1;
+    color: var(--arena-dark-copy);
+  }
+
+  .galleryLink {
+    grid-area: 4 / 1;
+    align-self: center;
+    justify-self: start;
+    margin-block-start: 0;
+  }
+}

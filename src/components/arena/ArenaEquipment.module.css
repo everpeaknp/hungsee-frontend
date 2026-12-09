@@ -1,0 +1,270 @@
+.equipment {
+  background: var(--arena-paper);
+  color: var(--arena-navy);
+  border-block-end: 1px solid rgb(15 23 42 / 14%);
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(.85rem, 2dvh, 1.5rem);
+  padding-block: clamp(1.35rem, 3dvh, 2.5rem) clamp(1.6rem, 3.5dvh, 2.6rem);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+}
+
+.label {
+  margin-block-end: .35rem;
+  color: var(--arena-dark-copy);
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.headingMask,
+.titleMask {
+  overflow: clip;
+  padding-block-end: .1em;
+  letter-spacing: -.035em;
+}
+
+.headingMask {
+  font-size: clamp(2.05rem, min(4.6vw, 7dvh), 5rem);
+  line-height: 1;
+}
+
+.headingMask > span,
+.titleMask > span {
+  display: block;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(.55rem, 1vw, 1rem);
+  min-block-size: 2.75rem;
+}
+
+.counter {
+  color: var(--arena-navy);
+  font-size: .875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progress {
+  position: relative;
+  inline-size: clamp(2.85rem, 9vw, 8rem);
+  block-size: 2px;
+  background: rgb(15 23 42 / 20%);
+}
+
+.progress > span {
+  position: absolute;
+  inset: 0;
+  background: var(--arena-navy);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.controls {
+  display: flex;
+  gap: .35rem;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid rgb(15 23 42 / 30%);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.controls button:enabled:hover {
+  background: var(--arena-navy);
+  color: #fff;
+}
+
+.viewport {
+  min-inline-size: 0;
+  min-block-size: 0;
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: max(var(--arena-gutter), calc((100vw - 98rem) / 2 + var(--arena-gutter)));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(15 23 42 / 40%) transparent;
+}
+
+.viewport:focus-visible {
+  outline: 2px solid var(--arena-navy);
+  outline-offset: -3px;
+}
+
+.track {
+  --exhibition-gutter: max(var(--arena-gutter), calc((100cqi - 98rem) / 2 + var(--arena-gutter)));
+  position: relative;
+  display: flex;
+  inline-size: max-content;
+  gap: clamp(.85rem, 1.6vw, 1.75rem);
+  padding-inline: var(--exhibition-gutter);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: start;
+  flex: none;
+  inline-size: min(82cqi, 92rem);
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+.photo {
+  position: relative;
+  min-block-size: 0;
+  overflow: clip;
+  aspect-ratio: 1.76;
+  background: #cbd2dc;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--equipment-focus, center);
+}
+
+.panel[data-equipment='free-weights'] { --equipment-focus: center 61%; }
+.panel[data-equipment='cardio-equipment'] { --equipment-focus: center 35%; }
+.panel[data-equipment='squat-racks'] { --equipment-focus: center 37%; }
+
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 19rem);
+  align-items: baseline;
+  column-gap: clamp(.6rem, 1.5vw, 1.35rem);
+  padding-block: clamp(.7rem, 1.4dvh, 1.1rem) .45rem;
+  border-block-end: 1px solid rgb(15 23 42 / 24%);
+}
+
+.index {
+  color: var(--arena-dark-copy);
+  font-size: .875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.titleMask {
+  font-size: clamp(1.6rem, min(3.5vw, 5.6dvh), 3.8rem);
+  line-height: 1;
+}
+
+.caption p {
+  color: var(--arena-dark-copy);
+  font-size: clamp(.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.4;
+}
+
+.equipment[data-equipment-motion]::after {
+  display: block;
+  block-size: var(--equipment-travel, 0px);
+  content: '';
+}
+
+.equipment[data-equipment-motion] .stage {
+  position: sticky;
+  top: var(--arena-nav);
+  block-size: var(--arena-view);
+}
+
+.equipment[data-equipment-motion] .viewport {
+  overflow: clip;
+  scroll-snap-type: none;
+  clip-path: inset(calc(16% * var(--equipment-entrance, 0)) 0 0);
+}
+
+.equipment[data-equipment-motion] .controls {
+  display: none;
+}
+
+.equipment[data-equipment-motion] .track {
+  block-size: 100%;
+}
+
+.equipment[data-equipment-motion] .panel {
+  inline-size: clamp(75cqi, calc(var(--arena-view) * 1.54), 82cqi);
+}
+
+.equipment[data-equipment-motion] .photo {
+  aspect-ratio: auto;
+}
+
+.equipment[data-equipment-motion] .photo img {
+  inset-inline: -3%;
+  inline-size: 106%;
+  max-inline-size: none;
+}
+
+.equipment[data-equipment-motion] .caption {
+  clip-path: inset(0 0 calc(100% * var(--caption-exit, 0)) 0);
+}
+
+@media (pointer: coarse) {
+  .viewport {
+    scrollbar-width: none;
+  }
+}
+
+@media (width < 58rem) {
+  .caption {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: .2rem;
+  }
+
+  .caption p {
+    grid-column: 2;
+  }
+}
+
+@media (width < 40rem) {
+  .stage {
+    gap: .8rem;
+  }
+
+  .header {
+    align-items: start;
+  }
+
+  .navigation {
+    min-block-size: 2.75rem;
+  }
+
+  .panel {
+    inline-size: 86cqi;
+  }
+
+  .photo {
+    aspect-ratio: 1.38;
+  }
+}

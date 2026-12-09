@@ -1,0 +1,60 @@
+.section {
+  padding-inline: clamp(1.25rem, 5vw, 2rem);
+  padding-block: clamp(1.75rem, 3.6vw, 3.5rem) clamp(2rem, 4.2vw, 4rem);
+  overflow: clip;
+  background: #0b1120;
+  color: var(--color-background);
+}
+
+.inner {
+  max-inline-size: 1400px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.title {
+  --travel: clamp(1rem, 2.5cqi, 2.25rem);
+  --compression: .1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: .25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: .86;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lead {
+  justify-self: start;
+  font-size: clamp(1.75rem, 11.5cqi, 9.25rem);
+  transform-origin: left center;
+  scale: var(--type-fit, 1) 1;
+  translate: calc(var(--travel) * var(--entrance, 0)) 0;
+  clip-path: inset(calc((100% + .32em) * var(--entrance, 0) - .16em) -.12em -.16em);
+}
+
+.accent {
+  justify-self: end;
+  color: #facc15;
+  font-size: clamp(3.5rem, 23cqi, 17rem);
+  transform-origin: right center;
+  scale: calc(var(--type-fit, 1) * (1 - var(--compression) * var(--entrance, 0))) 1;
+  translate: calc(-1 * var(--travel) * var(--entrance, 0)) 0;
+}
+
+@media (width < 48rem) {
+  .title {
+    --travel: clamp(.375rem, 1.8cqi, .75rem);
+    --compression: .055;
+  }
+
+  .lead {
+    font-size: clamp(1.75rem, 12.5cqi, 5.75rem);
+  }
+
+  .accent {
+    font-size: clamp(3.5rem, 25cqi, 11rem);
+  }
+}

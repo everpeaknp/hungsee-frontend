@@ -1,0 +1,197 @@
+@media (min-width: 58rem) and (min-height: 39rem) and (prefers-reduced-motion: no-preference) {
+  :global(body):has(.arena) {
+    /* Keep the restored scroll position as the facilities and equipment spacers mount. */
+    overflow-anchor: none;
+  }
+}
+
+.arena {
+  --arena-navy: #0f172a;
+  --arena-dark: #0b1120;
+  --arena-paper: #e8ebef;
+  --arena-yellow: #facc15;
+  --arena-gutter: clamp(1.25rem, 5.2vw, 5.5rem);
+  --arena-grid-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  --arena-section-space: clamp(3.25rem, 6.8vw, 7rem);
+  --arena-light-copy: #cbd5e1;
+  --arena-dark-copy: #334155;
+  --arena-nav: 68px;
+  --arena-view: calc(100dvh - var(--arena-nav));
+  --arena-inset: max(var(--arena-gutter), calc((100% - 98rem) / 2 + var(--arena-gutter)));
+  background: var(--arena-dark);
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+.container {
+  width: min(100%, 98rem);
+  margin-inline: auto;
+  padding-inline: var(--arena-gutter);
+}
+
+.arena :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.arena :is(a, button, video, [role='tabpanel']):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.description {
+  max-inline-size: 43ch;
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+.hero {
+  padding-block-start: clamp(7.4rem, 10vw, 9rem);
+  background: var(--arena-dark);
+}
+
+.heroLocation {
+  color: var(--arena-yellow);
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.heroLocation span {
+  margin-inline: .22em;
+}
+
+.heroHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--arena-grid-gap);
+  margin-block: clamp(.6rem, 1.1vw, 1.1rem) clamp(1.35rem, 2.5vw, 2.5rem);
+}
+
+.heroTitle {
+  overflow: clip;
+  padding-block-end: .1em;
+  font-size: clamp(4rem, 11.5vw, 11.25rem);
+  line-height: .89;
+  letter-spacing: -.045em;
+}
+
+.heroMask,
+.heroTitle > span {
+  overflow: clip;
+}
+
+.heroTitle > span {
+  display: inline-block;
+  padding-block-end: .1em;
+}
+
+.heroTitle > span > span {
+  display: block;
+}
+
+.heroDescription {
+  max-inline-size: 26ch;
+  margin-block-end: .65rem;
+  color: var(--arena-light-copy);
+  font-size: clamp(1rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.heroPhoto {
+  --hero-photo-height: clamp(19rem, 63svh, 48rem);
+  block-size: var(--hero-photo-height);
+  overflow: clip;
+  clip-path: inset(0 calc(var(--hero-inset, 0) * var(--arena-inset)) 0);
+  background: var(--arena-navy);
+}
+
+.heroImage {
+  position: relative;
+  block-size: 100%;
+  clip-path: inset(calc(100% * var(--hero-photo-reveal, 0)) 0 0);
+}
+
+.heroPhoto img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.heroPhoto img {
+  object-position: 53% 26%;
+}
+
+@media (width >= 64rem) and (min-aspect-ratio: 2/1) {
+  .heroPhoto {
+    max-inline-size: calc(var(--hero-photo-height) * 1.9);
+    margin-inline: auto;
+  }
+
+  .heroPhoto img {
+    object-position: 53% 54%;
+  }
+}
+
+.facilities {
+  padding-block: clamp(2.5rem, 5.2vw, 5.5rem) clamp(2.5rem, 5.8vw, 6rem);
+  scroll-margin-top: var(--arena-nav);
+  background: var(--arena-paper);
+  color: var(--arena-navy);
+}
+
+.facilities .description {
+  color: var(--arena-dark-copy);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--arena-grid-gap);
+  padding-block-end: clamp(1.5rem, 3vw, 3rem);
+}
+
+.introTitle {
+  font-size: clamp(2.55rem, 6.2vw, 6.4rem);
+  line-height: .96;
+  letter-spacing: -.035em;
+}
+
+.intro .description {
+  margin-block-end: .15rem;
+}
+
+@media (width < 48rem) {
+  .hero {
+    padding-block-start: 7rem;
+  }
+
+  .heroHeading,
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.9rem, 15vw, 6.65rem);
+  }
+
+  .heroDescription {
+    max-inline-size: 35ch;
+    margin: 0;
+  }
+
+  .heroPhoto {
+    block-size: clamp(16rem, 44svh, 25rem);
+  }
+
+  .introTitle {
+    font-size: clamp(2.1rem, 10.2vw, 4.25rem);
+  }
+}

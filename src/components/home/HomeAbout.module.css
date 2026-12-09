@@ -1,0 +1,53 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+}
+
+.imageFrame {
+  position: absolute;
+  inset: 0;
+}
+
+.title {
+  margin-block-end: 2.5rem;
+}
+
+@media (width < 64rem) {
+  .section {
+    padding-block: clamp(3.25rem, 8vw, 5rem);
+  }
+
+  .eyebrow,
+  .title {
+    margin-block-end: 1.25rem;
+  }
+
+  .copy {
+    margin-block-end: 1.6rem;
+  }
+
+  .categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    padding-block-start: 1.3rem;
+  }
+
+  .categories li + li {
+    border-inline-start: 1px solid rgb(255 255 255 / 20%);
+  }
+
+  .categories li > :first-child {
+    margin-block-end: .3rem;
+    font-size: clamp(1.2rem, 5.4vw, 1.85rem);
+  }
+}
+
+/* The clip stays with the section while the image follows the desktop viewport. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @media (pointer: fine), (pointer: none) {
+    .imageFrame {
+      position: fixed;
+    }
+  }
+}

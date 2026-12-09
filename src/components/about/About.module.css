@@ -1,0 +1,406 @@
+.about {
+  --navy: var(--color-foreground);
+  --deep: #0b1120;
+  --paper: #e8ebef;
+  --yellow: #facc15;
+  --gutter: clamp(1.25rem, 5.2vw, 5.5rem);
+  --gap: clamp(.75rem, 2.5vw, 2.5rem);
+  --section-space: clamp(3.25rem, 6.8vw, 7rem);
+  background: var(--navy);
+}
+
+.inner {
+  width: min(100%, 98rem);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.community,
+.philosophy {
+  color: var(--color-background);
+  background: var(--navy);
+}
+
+.eyebrow {
+  margin-block-end: .85rem;
+  color: var(--color-muted-foreground);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.philosophy .eyebrow,
+.community .eyebrow {
+  color: var(--yellow);
+}
+
+.sectionHeading,
+.ctaInner {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--gap);
+}
+
+.title,
+.philosophyTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.story,
+.team,
+.community,
+.philosophy {
+  padding-block: var(--section-space);
+}
+
+.story,
+.team {
+  background: var(--paper);
+}
+
+.title {
+  font-size: clamp(2.85rem, 6.4vw, 6.4rem);
+  line-height: .99;
+  letter-spacing: -.035em;
+}
+
+.copy {
+  max-inline-size: 37ch;
+  color: var(--color-muted-foreground);
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.copy p + p {
+  margin-block-start: .85rem;
+}
+
+.storyGrid,
+.communityGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.storyHeading {
+  grid-column: 1 / 8;
+  align-self: start;
+}
+
+.storyCopy {
+  grid-column: 8 / -1;
+  align-self: end;
+  padding-block-end: .15rem;
+}
+
+.photo {
+  position: relative;
+  overflow: clip;
+  background: var(--navy);
+}
+
+.photoLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+@media (width >= 64rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photoLayer[data-about-parallax] { inset-block: -4%; }
+}
+
+.storyLead {
+  grid-column: 1 / 9;
+  aspect-ratio: 1.62;
+  margin-block-start: clamp(.5rem, 2vw, 2rem);
+}
+
+.storyDetail {
+  grid-column: 10 / -1;
+  align-self: end;
+  aspect-ratio: .76;
+  margin-block-start: clamp(2rem, 8vw, 8rem);
+}
+
+.storyTraining {
+  grid-column: 2 / 7;
+  align-self: end;
+  aspect-ratio: 1.32;
+}
+
+.storyCelebration {
+  grid-column: 7 / -1;
+  aspect-ratio: 1.7;
+}
+
+.philosophy {
+  background: var(--deep);
+}
+
+.philosophyTitle {
+  margin-block: clamp(1.55rem, 3vw, 3rem) clamp(1.4rem, 3vw, 3rem);
+  font-size: clamp(2.7rem, 9.6vw, 9.75rem);
+  line-height: .98;
+  letter-spacing: -.042em;
+}
+
+.philosophyTitle span {
+  display: block;
+}
+
+.philosophyTitle span:nth-child(2) { margin-inline-start: 9%; }
+
+.philosophyTitle span:last-child {
+  margin-inline-start: 18%;
+  color: var(--yellow);
+}
+
+.philosophyCopy {
+  margin-inline-start: 61%;
+  color: #cbd5e1;
+}
+
+.team .sectionHeading,
+.community .sectionHeading {
+  margin-block-end: clamp(1.5rem, 3.3vw, 3.5rem);
+}
+
+.teamProfiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+.teamProfile {
+  min-inline-size: 0;
+  background: var(--deep);
+  color: var(--color-background);
+}
+
+.teamPhoto {
+  aspect-ratio: 4 / 5;
+}
+
+.teamPlaceholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .9rem;
+  block-size: 100%;
+  background: #1b2639;
+  color: #cbd5e1;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.teamPlaceholderIcon {
+  position: relative;
+  inline-size: 4.5rem;
+  aspect-ratio: 1;
+  border: 1px solid #718098;
+  border-radius: 50%;
+  color: #a8b4c7;
+}
+
+.teamPlaceholderIcon::before,
+.teamPlaceholderIcon::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  background: currentColor;
+  content: '';
+}
+
+.teamPlaceholderIcon::before {
+  inset-block-start: .85rem;
+  inline-size: 1.15rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.teamPlaceholderIcon::after {
+  inset-block-end: .85rem;
+  inline-size: 2rem;
+  block-size: 1.15rem;
+  border-radius: 1rem 1rem .25rem .25rem;
+}
+
+.teamDetails {
+  position: relative;
+  padding: clamp(1.15rem, 2.15vw, 2rem);
+}
+
+.teamDetails::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: clamp(2rem, 5.5vw, 5rem);
+  block-size: 3px;
+  background-color: var(--yellow);
+  content: '';
+}
+
+.teamDetails h3 {
+  font: 400 clamp(1.65rem, 3.15vw, 3.1rem)/1.06 var(--font-display);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.teamRole {
+  margin-block: .45rem .8rem;
+  color: var(--yellow);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.teamBio {
+  max-inline-size: 31ch;
+  color: #cbd5e1;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+@media (width >= 48rem) {
+  .teamProfile:nth-child(3n+2) { margin-block-start: clamp(1.25rem, 2.5vw, 2.5rem); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .teamPhoto img { transition: transform .62s cubic-bezier(.22, 1, .36, 1); }
+  .teamProfile:hover .teamPhoto img { transform: scale(1.045); }
+}
+
+.community .copy {
+  color: #cbd5e1;
+}
+
+.communityLead {
+  grid-column: 1 / 8;
+  aspect-ratio: 1.55;
+}
+
+.communityCoach {
+  grid-column: 8 / -1;
+  align-self: end;
+  aspect-ratio: 1.45;
+  margin-block-start: clamp(1rem, 6vw, 6rem);
+  transform: translateY(18%);
+}
+
+.communityTable {
+  grid-column: 3 / 9;
+  aspect-ratio: 1.8;
+}
+
+.cta {
+  padding-block: clamp(2.75rem, 5.2vw, 5.5rem);
+  color: var(--navy);
+  background: var(--yellow);
+}
+
+.cta .copy {
+  margin-block-end: 1rem;
+  color: inherit;
+}
+
+.ctaLink {
+  display: inline-flex;
+  min-block-size: 3.25rem;
+  align-items: center;
+  padding: .8rem 1.3rem;
+  border: 1px solid var(--navy);
+  color: var(--color-background);
+  background: var(--navy);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.ctaLink:hover {
+  color: var(--navy);
+  background: transparent;
+}
+
+.ctaLink:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+@media (width < 48rem) {
+  .sectionHeading,
+  .ctaInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .title {
+    font-size: clamp(2.3rem, 8.9vw, 4.25rem);
+  }
+
+  .storyGrid,
+  .communityGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .storyHeading,
+  .storyCopy,
+  .storyLead,
+  .storyCelebration,
+  .communityLead { grid-column: 1 / -1; }
+
+  .storyDetail {
+    grid-column: 1 / 4;
+    aspect-ratio: .82;
+    margin-block-start: 0;
+  }
+
+  .storyTraining {
+    grid-column: 4 / -1;
+    aspect-ratio: 1.1;
+  }
+
+  .philosophyTitle {
+    font-size: clamp(2.3rem, 10.25vw, 4.85rem);
+  }
+
+  .philosophyTitle span:nth-child(2) { margin-inline-start: 5%; }
+  .philosophyTitle span:last-child { margin-inline-start: 10%; }
+  .philosophyCopy { margin-inline-start: 10%; }
+
+  .communityCoach {
+    grid-column: 1 / 4;
+    align-self: start;
+    aspect-ratio: 1.07;
+    margin-block-start: 0;
+    transform: none;
+  }
+
+  .communityTable {
+    grid-column: 4 / -1;
+    aspect-ratio: 1.12;
+    margin-block-start: 1.65rem;
+  }
+}
+
+@media (width < 40rem) {
+  .teamProfiles {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 30rem;
+    margin-inline: auto;
+  }
+
+  .teamPhoto { aspect-ratio: 5 / 4; }
+}

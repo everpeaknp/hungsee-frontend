@@ -1,0 +1,273 @@
+.hero {
+  --nav-reserve: 6rem;
+  display: grid;
+  min-height: 100svh;
+  container-type: inline-size;
+  border-block-start: var(--nav-reserve) solid var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--white);
+  touch-action: pan-y pinch-zoom;
+}
+
+.grid {
+  --content-width: max(92rem, min(57cqi, 136svh));
+  --bleed: max(var(--gutter), calc((100cqi - var(--content-width)) / 2));
+  display: grid;
+  inline-size: min(100% - 2 * var(--gutter), var(--content-width));
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  align-items: center;
+  isolation: isolate;
+}
+
+.copy {
+  z-index: 1;
+  container-type: inline-size;
+  padding-block: clamp(2rem, 5svh, 3.75rem);
+}
+
+.slash {
+  margin-inline: .35em;
+  color: var(--light-secondary);
+}
+
+[data-hero-eyebrow] .slideCopy { overflow: clip; }
+
+.title {
+  margin-block: clamp(.75rem, 2.4svh, 1.4rem) clamp(.65rem, 2svh, 1.25rem);
+  margin-inline-start: -.035em;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, min(43cqi, 28svh), clamp(17.5rem, 12vw, 22rem));
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .86;
+  text-transform: uppercase;
+}
+
+.titleLead,
+.titleFinal {
+  display: block;
+  overflow: clip;
+  white-space: nowrap;
+  padding-block: .04em .065em;
+  padding-inline-start: .035em;
+}
+
+.titleLead {
+  font-size: .52em;
+  letter-spacing: -.035em;
+}
+
+.titleLead > span, .titleFinal > span { display: block; }
+.titleFinal > span { margin-inline-start: -.015em; }
+
+.lineText {
+  display: block;
+  inline-size: max-content;
+  scale: var(--line-scale, 1);
+  transform-origin: left center;
+}
+
+.period { color: var(--yellow); }
+
+.description {
+  max-inline-size: 36ch;
+  color: var(--light-secondary);
+  font-size: clamp(.95rem, 1.15vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.slideStack { display: grid; }
+
+/* Every slide shares the same layout space, including the line wraps on narrow screens. */
+.slideCopy {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity var(--transition-duration) ease, transform var(--transition-duration) ease;
+  user-select: none;
+}
+
+.slideCopy[data-active] {
+  opacity: 1;
+  transform: none;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem clamp(.9rem, 2vw, 1.85rem);
+  margin-block-start: clamp(1rem, 3svh, 1.7rem);
+}
+
+.actions > a:first-child:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.hero .actions a:focus-visible { outline-color: var(--white); }
+
+.timetableLink {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--light-secondary);
+  text-underline-offset: .28em;
+}
+
+.timetableLink:hover { text-decoration-color: currentColor; }
+
+.film {
+  --edge-fade: 24%;
+  position: relative;
+  justify-self: stretch;
+  aspect-ratio: 5 / 4;
+  max-block-size: calc(100svh - var(--nav-reserve));
+  margin-inline: calc(-1 * clamp(5rem, 11vw, 12rem)) calc(-1 * var(--bleed));
+}
+
+.clipDefinition {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  mask-image:
+    linear-gradient(to right, transparent, var(--color-foreground) var(--edge-fade)),
+    linear-gradient(to bottom, transparent, var(--color-foreground) 14%, var(--color-foreground) 74%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.footage {
+  position: absolute;
+  inset: 0;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.media[data-current] { z-index: 1; }
+.media[data-preparing] { opacity: 0; pointer-events: none; }
+.media[data-entering] { animation: reveal-media var(--transition-duration) ease both; }
+
+@keyframes reveal-media {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.media :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--media-position, 49% 51%);
+}
+
+.footage video { visibility: hidden; }
+
+.footage video[data-started] { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slideCopy { transition: none; }
+  .media[data-entering] { animation: none; }
+}
+
+.playback {
+  position: absolute;
+  inset-block-start: calc(100% + .375rem);
+  inset-inline-start: 0;
+  min-block-size: 2.75rem;
+  padding-inline: .75rem;
+  background: var(--white);
+  color: var(--navy);
+  clip-path: inset(50%);
+  pointer-events: none;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.playback:focus {
+  clip-path: none;
+  pointer-events: auto;
+}
+
+.playback:hover { background: var(--yellow); }
+.hero .playback:focus-visible { outline-color: var(--white); }
+
+.hero + section :global(#class-discovery) { scroll-margin-block-start: 6rem; }
+
+@media (width < 56rem) {
+  .hero { --nav-reserve: 6.25rem; }
+}
+
+@media (width < 56rem) and (orientation: portrait), (width < 42rem) {
+  .grid {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .copy { padding-block: clamp(2rem, 6vw, 3.5rem) 0; }
+
+  .title { font-size: clamp(4.5rem, 43cqi, 12.5rem); }
+
+  /* Leave room for the initial slide's period before the measured scale is set. */
+  .titleFinal .lineText { scale: var(--line-scale, .91); }
+
+  .film {
+    --edge-fade: 15%;
+    max-block-size: none;
+    margin-block-start: clamp(.5rem, 2vw, 1.3rem);
+    margin-inline: calc(-1 * var(--bleed));
+    aspect-ratio: 1.58;
+  }
+
+  .media :is(img, video) { object-position: var(--media-position-mobile, var(--media-position, 50% 49%)); }
+}
+
+@media (width < 40rem) and (orientation: portrait) {
+  .media :is(img, video) {
+    object-position: var(--media-position-phone, var(--media-position-mobile, var(--media-position, 50% 49%)));
+  }
+}
+
+@media (40rem <= width < 56rem) and (orientation: portrait) {
+  .title { font-size: clamp(4.5rem, 43cqi, 11.5rem); }
+  .film { aspect-ratio: 1.9; }
+}
+
+@media (width < 22.5rem) {
+  .actions > a:first-child {
+    gap: .6rem;
+    padding-inline: .75rem;
+    font-size: .72rem;
+  }
+
+  .timetableLink { font-size: .81rem; }
+}
+
+@media (42rem <= width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  .hero { --nav-reserve: calc(4.5rem + env(safe-area-inset-top, 0px)); }
+  .copy { padding-block: clamp(.75rem, 4svh, 1.5rem); }
+  .title { font-size: clamp(4rem, min(43cqi, 23svh), 8rem); }
+  .actions { margin-block-start: .75rem; }
+}
+
+
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .footage { inset-block-start: -3.25%; }
+}

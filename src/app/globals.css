@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -9,10 +8,18 @@
   --color-accent: #1e3a8a; /* Navy blue */
   --color-accent-dark: #1e40af;
   --color-border: rgba(15, 23, 42, 0.1);
+}
 
-  --font-display: 'Oswald', sans-serif;
-  --font-sans: 'Inter', sans-serif;
-  --font-label: 'Inter', sans-serif;
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+@layer base {
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
 }
 
 * {
@@ -20,7 +27,7 @@
 }
 
 html {
-  /* Removed scroll-behavior: smooth to fix Next.js route change scroll bug */
+  font-synthesis-weight: none;
 }
 
 body {
@@ -34,30 +41,6 @@ body {
 ::-webkit-scrollbar-track { background: var(--color-background); }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-scroll {
-  animation: scroll 25s linear infinite;
-  display: flex;
-  width: max-content;
-}
-
-.group:hover .animate-scroll {
-  animation-play-state: paused !important;
-}
-
-@keyframes revealUp {
-  0% { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(4px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.animate-reveal-up {
-  animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
 
 /* Admin Theme Overrides */
 .theme-light {
